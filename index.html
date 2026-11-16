@@ -116,7 +116,7 @@ a{color:var(--blue);text-underline-offset:3px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field>label,.lbl{font-size:14.5px;font-weight:600;color:var(--ink2)}
 .field .help{font-size:13px;color:var(--mute)}
-input[type=text],input[type=search],input[type=date],input[type=time],input[type=number],input[type=tel],select,textarea{width:100%;min-height:var(--tap);padding:9px 14px;border:1px solid var(--edge2);border-radius:12px;background:#fff;font-size:16px;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+input[type=text],input[type=url],input[type=password],input[type=search],input[type=date],input[type=time],input[type=number],input[type=tel],select,textarea{width:100%;min-height:var(--tap);padding:9px 14px;border:1px solid var(--edge2);border-radius:12px;background:#fff;font-size:16px;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
 input::placeholder,textarea::placeholder{color:#9aa4bd}
 input[type=search]{padding-left:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238c96b0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 13px center}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%232b3a5e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
@@ -392,6 +392,64 @@ input[type=checkbox]{accent-color:var(--blue)}
 @media(max-width:760px){.fab{display:inline-flex!important}.seg button{font-size:14.5px;padding:0 2px}.wrap{overflow-x:hidden}}
 svg.flip{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== ผู้ช่วย AI / ทะเบียนบุคลากร ===== */
+.aibar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(100deg,var(--violet-bg),var(--blue-tint));border:1px solid #d9d3f5;border-radius:var(--r);padding:12px 16px;margin-bottom:14px}
+.aibar-t{display:flex;align-items:center;gap:12px}
+.aibar-t>svg{width:26px;height:26px;flex:none;color:var(--violet);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn svg,.pill svg{pointer-events:none}
+.btn.tonal>svg{color:var(--violet)}
+.aipv,.aipre{background:#f7f8fc;border:1px dashed var(--edge2);border-radius:12px;padding:10px 14px;white-space:pre-wrap;font-size:15.5px;line-height:1.7;max-height:220px;overflow:auto}
+.aipre{margin:6px 0 0;font-family:inherit;color:var(--mute)}
+.aires{border:1px solid var(--edge);border-radius:var(--r);padding:4px 8px;max-height:46vh;overflow:auto;background:#fff}
+.aires .srow{grid-template-columns:34px 98px 1fr 1fr 90px 90px 52px;padding:4px 2px}
+.aires .srow.head{position:static}
+.aires.staff .sr,.aires.ev .er{display:grid;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--edge)}
+.aires.staff .sr{grid-template-columns:34px 1.3fr 1fr 1.1fr 110px 64px}
+.aires.ev .er{grid-template-columns:34px 130px 1fr 1.2fr}
+.aires .sr:last-child,.aires .er:last-child{border-bottom:0}
+.aires .head{font-size:13px;font-weight:600;color:var(--mute);position:static;background:transparent}
+.aires .sr input[type=text],.aires .er input[type=text],.aires .er input[type=date],.aires .er input[type=time]{min-height:40px;padding:3px 9px;font-size:15px}
+.aires .sr.dup{background:var(--amber-bg);border-radius:8px}
+.aires .er .lb{font-weight:600;font-size:14.5px}
+.aires .er .old{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.thumb{position:relative;width:78px;height:78px;border-radius:12px;overflow:hidden;border:1px solid var(--edge2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .xbtn{position:absolute;top:2px;right:2px;width:26px;height:26px;background:rgba(14,27,61,.7);color:#fff;border-radius:50%}
+.thumb .xbtn svg{width:14px;height:14px}
+.stafflist{display:flex;flex-direction:column;gap:8px}
+.staffrow{display:grid;grid-template-columns:1fr 42px;gap:6px 10px;align-items:center;border:1px solid var(--edge);border-radius:var(--r);padding:8px 10px;background:#fff}
+.staffrow:hover{border-color:var(--edge2)}
+.staffrow .sg{display:grid;grid-template-columns:1.7fr 1.2fr 1.4fr 130px;gap:8px}
+.staffrow .xbtn{grid-column:2;grid-row:1}
+.staffrow .sg input{min-height:40px;padding:3px 10px;font-size:15.5px}
+.staffrow .sg .sn{font-weight:600}
+.sroles{display:flex;gap:5px;flex-wrap:wrap;grid-column:1/3}
+.rolechip{border:1px solid var(--edge2);background:#fff;color:var(--mute);border-radius:999px;font-size:12.5px;font-weight:600;padding:2px 10px;min-height:30px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rolechip:hover{border-color:var(--blue);color:var(--blue)}
+.rolechip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.rolechip:focus-visible{outline:3px solid rgba(35,71,200,.4);outline-offset:1px}
+.checks .chkitem{display:flex;align-items:center;gap:10px;padding:9px 6px;border-top:1px solid var(--edge);text-decoration:none;color:var(--ink);font-size:15px}
+.checks .chkitem:first-child{border-top:0}
+.checks .chkitem>svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.checks .chkitem>span{flex:1}
+.checks .chkitem>svg:last-child{transform:rotate(-90deg);color:var(--faint)}
+.checks .chkitem.bad>svg:first-child{color:var(--bad)}
+.checks .chkitem.warn>svg:first-child{color:var(--warn)}
+.checks .chkitem:hover{background:var(--blue-tint);border-radius:8px}
+@media (max-width:760px){
+  .staffrow .sg{grid-template-columns:1fr 1fr}
+  .staffrow .sg .sn{grid-column:1/3}
+  .aires{max-height:none}
+  .aires .srow,.aires.staff .sr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 2px}
+  .aires .srow>input[type=checkbox],.aires.staff .sr>input[type=checkbox]{flex:none}
+  .aires .srow>select{flex:1 1 55%;min-width:0}
+  .aires .srow>input[type=text],.aires.staff .sr>input[type=text]{flex:1 1 42%;min-width:0}
+  .aires.staff .sr>input[type=text]:first-of-type{flex:1 1 60%}
+  .aires.staff .sr.head,.aires.ev .er.head{display:none}
+  .aires.ev .er{grid-template-columns:30px 1fr}
+  .aires.ev .er .old,.aires.ev .er input[type=text],.aires.ev .er input[type=date],.aires.ev .er input[type=time]{grid-column:2}
+}
 
 </style>
 </head>
@@ -1350,7 +1408,7 @@ function makeVars(S, F, d, sts, cur) {
     ผู้ควบคุมพร้อมเบอร์: joinTH(T.map(t => teacherLine(t) + (t.phone ? ' หมายเลขโทรศัพท์ ' + t.phone : ''))),
     พร้อมด้วย: joinTH(T.slice(1).map(teacherLine)),
     หัวหน้ากลุ่มสาระ: nbName(headFor(S, F, d)), รองวิชาการ: nbName(sg.deputyAcademic.name), รองอำนวยการ: nbName(sg.deputyGeneral.name), ผอ: nbName(sg.director.name), หัวหน้ายานพาหนะ: nbName(sg.vehicleHead.name),
-    ตำแหน่งผอ: 'ผู้อำนวยการ' + sc.name,
+    ตำแหน่งผอ: (sg.director.title ? (/โรงเรียน/.test(sg.director.title) ? sg.director.title : sg.director.title + sc.name) : 'ผู้อำนวยการ' + sc.name),
     จำนวนนักเรียน: sts.length, จำนวนทีม: teams.length, รายชื่อนักเรียนต่อเนื่อง: joinTH(sts.map(stuLine)),
     ระดับชั้น: joinTH(levels), ห้องเรียนนักเรียน: classes.map(roomOf).join(', '),
     ชื่อนักเรียน: cur ? stuFull(cur) : '.'.repeat(36), ชั้นนักเรียน: cur ? (cur.cls || '') : 'ม. ' + '.'.repeat(6) + '/' + '.'.repeat(6), เลขที่นักเรียน: cur ? (cur.no || '') : '',
@@ -1860,7 +1918,8 @@ const DEFAULT_SETTINGS = () => ({
   vehicles: [{ plate: 'กก 1234', kind: '(รถตู้)' }, { plate: 'ขข 5678', kind: '(ปิคอัพ)' }],
   drivers: [{ name: 'นายพนักงาน ขับรถ' }],
   jobTypes: clone(DEFAULT_JOBTYPES),
-  prefs: { thaiDigits: false, dpi: 200, quality: 0.86, share: false }
+  prefs: { thaiDigits: false, dpi: 200, quality: 0.86, share: false },
+  ai: DEFAULT_AI(), positions: DEFAULT_POSITIONS.slice()
 });
 
 function newDoc(tplId, extra) {
@@ -1916,7 +1975,7 @@ const DB = {
   },
   get(store, key) { return DB.ok ? DB.tx(store, 'readonly', s => s.get(key)) : Promise.resolve(store === 'kv' ? JSON.parse(localStorage.getItem('docsys:' + key) || 'null') : null); },
   put(store, key, val) { return DB.ok ? DB.tx(store, 'readwrite', s => s.put(val, key)) : (store === 'kv' ? Promise.resolve(localStorage.setItem('docsys:' + key, JSON.stringify(val))) : Promise.resolve()); },
-  del(store, key) { return DB.ok ? DB.tx(store, 'readwrite', s => s.delete(key)) : Promise.resolve(); }
+  del(store, key) { return DB.ok ? DB.tx(store, 'readwrite', s => s.delete(key)) : Promise.resolve(store === 'kv' ? localStorage.removeItem('docsys:' + key) : null); }
 };
 
 /* ---------- state ---------- */
@@ -1929,7 +1988,8 @@ const Store = {
     if (!st || !st.settings) { st = { v: 1, settings: DEFAULT_SETTINGS(), folders: [demoFolder()], ui: {} }; }
     // เติมค่าที่เพิ่มใหม่ในเวอร์ชันถัดไป
     const D = DEFAULT_SETTINGS();
-    st.settings = Object.assign({}, D, st.settings, { school: Object.assign({}, D.school, st.settings.school), signers: Object.assign({}, D.signers, st.settings.signers), prefs: Object.assign({}, D.prefs, st.settings.prefs), jobTypes: Object.assign({}, D.jobTypes, st.settings.jobTypes) });
+    st.settings = Object.assign({}, D, st.settings, { school: Object.assign({}, D.school, st.settings.school), signers: Object.assign({}, D.signers, st.settings.signers), prefs: Object.assign({}, D.prefs, st.settings.prefs), jobTypes: Object.assign({}, D.jobTypes, st.settings.jobTypes), ai: Object.assign({}, D.ai, st.settings.ai) });
+    Staff.ensure(st.settings);
     st.ui = st.ui || {};
     Store.state = st;
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
@@ -1996,11 +2056,470 @@ const Store = {
     const o = JSON.parse(text);
     if (!o || o.app !== 'docsys-admin') throw new Error('ไม่ใช่ไฟล์สำรองของระบบนี้');
     const D = DEFAULT_SETTINGS();
-    if (o.settings && mode !== 'foldersOnly') Store.state.settings = Object.assign({}, D, o.settings, { school: Object.assign({}, D.school, o.settings.school), signers: Object.assign({}, D.signers, o.settings.signers), prefs: Object.assign({}, D.prefs, o.settings.prefs), jobTypes: Object.assign({}, D.jobTypes, o.settings.jobTypes) });
+    if (o.settings && mode !== 'foldersOnly') Store.state.settings = Object.assign({}, D, o.settings, { school: Object.assign({}, D.school, o.settings.school), signers: Object.assign({}, D.signers, o.settings.signers), prefs: Object.assign({}, D.prefs, o.settings.prefs), jobTypes: Object.assign({}, D.jobTypes, o.settings.jobTypes), ai: Object.assign({}, D.ai, Store.state.settings.ai) });
+    if (o.settings && mode !== 'foldersOnly') Staff.ensure(Store.state.settings);
     const have = new Set(Store.state.folders.map(f => f.id));
     (o.folders || []).forEach(f => { if (have.has(f.id)) f.id = uid(); Store.state.folders.unshift(f); });
     for (const id in (o.scans || {})) await Store.putScan(id, new Blob([b64ToU8(o.scans[id])], { type: 'application/pdf' }));
     Store.touch(); return (o.folders || []).length;
+  }
+};
+
+/* ---- 55-ai ---- */
+'use strict';
+/* ===========================================================
+   55-ai.js — ผู้ช่วย AI (แกน) • ทะเบียนบุคลากร • ตัวแยกข้อมูลแบบง่าย • ตรวจความพร้อม
+   - ใช้กุญแจ API ของผู้ใช้เอง (BYOK) เรียกตรงจากเบราว์เซอร์ ไม่ผ่านเซิร์ฟเวอร์ของระบบนี้
+   - รองรับ Anthropic / Gemini / OpenAI และเอนด์พอยต์ที่เข้ากันได้กับ OpenAI (OpenRouter, Typhoon, Ollama, พร็อกซีของโรงเรียน)
+   =========================================================== */
+
+/* ---------- ผู้ให้บริการ ---------- */
+const AI_PROVIDERS = {
+  anthropic: { name: 'Anthropic (Claude)', kind: 'anthropic', base: 'https://api.anthropic.com', model: 'claude-sonnet-5-5', vision: true, link: 'https://console.anthropic.com', keyPh: 'sk-ant-…' },
+  gemini: { name: 'Google Gemini', kind: 'gemini', base: 'https://generativelanguage.googleapis.com', model: '', vision: true, link: 'https://aistudio.google.com/apikey', keyPh: 'AIza…' },
+  openai: { name: 'OpenAI', kind: 'openai', base: 'https://api.openai.com/v1', model: '', vision: true, link: 'https://platform.openai.com/api-keys', keyPh: 'sk-…' },
+  openrouter: { name: 'OpenRouter (รวมหลายโมเดล)', kind: 'openai', base: 'https://openrouter.ai/api/v1', model: '', vision: true, link: 'https://openrouter.ai/keys', keyPh: 'sk-or-…' },
+  typhoon: { name: 'Typhoon (โมเดลภาษาไทย)', kind: 'openai', base: 'https://api.opentyphoon.ai/v1', model: 'typhoon-v2.5-30b-a3b-instruct', vision: false, link: 'https://playground.opentyphoon.ai', keyPh: 'sk-…' },
+  custom: { name: 'เอนด์พอยต์อื่น (เข้ากันได้กับ OpenAI)', kind: 'openai', base: '', model: '', vision: true, link: '', keyPh: 'ไม่ต้องใส่ถ้าเซิร์ฟเวอร์ไม่ใช้คีย์', optionalKey: true }
+};
+const DEFAULT_AI = () => ({
+  consent: false, provider: 'anthropic', base: '', model: '', remember: true, maskNames: true, sendEvent: true,
+  styleGuide: '', presets: [
+    { id: 'p1', label: 'เพิ่มเหตุผลความจำเป็น', prompt: 'เพิ่มประโยคเหตุผลความจำเป็นและประโยชน์ที่นักเรียนจะได้รับ 1–2 ประโยค ให้สอดคล้องกับกิจกรรม' },
+    { id: 'p2', label: 'ขอบคุณ/ปิดท้ายสุภาพ', prompt: 'ปรับประโยคปิดท้ายให้สุภาพและเป็นทางการตามแบบหนังสือราชการ' }
+  ]
+});
+
+class AIError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+
+/* ---------- แกนเรียก API ---------- */
+const AI = {
+  key: '',
+  async loadKey() { try { AI.key = (await DB.get('kv', 'aikey')) || ''; } catch (e) { AI.key = ''; } },
+  async saveKey(k) {
+    AI.key = (k || '').trim();
+    try { if (AI.cfg().remember && AI.key) await DB.put('kv', 'aikey', AI.key); else await DB.del('kv', 'aikey'); } catch (e) { }
+  },
+  cfg() { return Store.S.ai; },
+  prov() { return AI_PROVIDERS[AI.cfg().provider] || AI_PROVIDERS.custom; },
+  base() { return (AI.cfg().base || AI.prov().base || '').trim().replace(/\/+$/, ''); },
+  model() { return (AI.cfg().model || AI.prov().model || '').trim(); },
+  /** พร้อมใช้งานหรือยัง (ผู้ใช้ยอมรับ + มีที่อยู่ + โมเดล + คีย์) */
+  ready() { const c = AI.cfg(); return !!(c.consent && AI.base() && AI.model() && (AI.key || AI.prov().optionalKey)); },
+  why(skipConsent) {
+    const c = AI.cfg();
+    if (!c.consent && !skipConsent) return 'ยังไม่ได้เปิดใช้ผู้ช่วย AI';
+    if (!AI.base()) return 'ยังไม่ได้ระบุที่อยู่เซิร์ฟเวอร์ (Base URL)';
+    if (!AI.key && !AI.prov().optionalKey) return 'ยังไม่ได้ใส่คีย์ API';
+    if (!AI.model()) return 'ยังไม่ได้เลือกโมเดล';
+    return '';
+  },
+  join(base, path) { return /\/v1$/.test(base) && path.startsWith('/v1/') ? base + path.slice(3) : base + path; },
+
+  async http(url, init, timeoutMs, signal) {
+    const ctl = new AbortController(); let timedOut = false;
+    const to = setTimeout(() => { timedOut = true; ctl.abort(); }, timeoutMs || 90000);
+    if (signal) signal.addEventListener('abort', () => ctl.abort());
+    let res;
+    try { res = await fetch(url, Object.assign({ signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' }, init)); }
+    catch (e) {
+      clearTimeout(to);
+      if (timedOut) throw new AIError('timeout', 'ผู้ให้บริการตอบช้าเกินไป ลองใหม่อีกครั้ง');
+      if (e.name === 'AbortError') throw new AIError('abort', 'ยกเลิกแล้ว');
+      throw new AIError('network', 'เชื่อมต่อไม่ได้ — ตรวจอินเทอร์เน็ตและที่อยู่เซิร์ฟเวอร์ หรือเบราว์เซอร์อาจบล็อกการเรียกตรง (CORS) ให้ลองผู้ให้บริการอื่นหรือใช้พร็อกซีของโรงเรียน');
+    }
+    clearTimeout(to);
+    let body = null, raw = '';
+    try { raw = await res.text(); body = raw ? JSON.parse(raw) : null; } catch (e) { body = null; }
+    if (!res.ok) {
+      const m = body && ((body.error && (body.error.message || body.error)) || body.message) || raw.slice(0, 160);
+      const detail = String(typeof m === 'string' ? m : JSON.stringify(m)).slice(0, 220);
+      const st = res.status;
+      if (st === 401 || st === 403) throw new AIError('auth', 'คีย์ API ไม่ถูกต้อง หมดอายุ หรือไม่มีสิทธิ์ใช้โมเดลนี้ — ' + detail);
+      if (st === 404) throw new AIError('notfound', 'ไม่พบโมเดลหรือที่อยู่ที่ระบุ (ตรวจ Base URL และชื่อโมเดล) — ' + detail);
+      if (st === 429) throw new AIError('rate', 'ใช้งานถี่เกินโควตา หรือเครดิตหมด — รอสักครู่แล้วลองใหม่ — ' + detail);
+      if (st === 413) throw new AIError('size', 'ข้อมูลที่ส่งมีขนาดใหญ่เกินไป (ลองลดจำนวนรูป/ความยาวข้อความ)');
+      if (st >= 500) throw new AIError('server', 'ผู้ให้บริการขัดข้องชั่วคราว (' + st + ') ลองใหม่อีกครั้ง');
+      throw new AIError('bad', 'ผู้ให้บริการปฏิเสธคำขอ (' + st + '): ' + detail);
+    }
+    return body;
+  },
+
+  /** ดึงรายชื่อโมเดลที่ใช้ได้ (ใช้ทดสอบการเชื่อมต่อด้วย) */
+  async listModels() {
+    const k = AI.prov().kind, base = AI.base(); if (!base) throw new AIError('config', 'ยังไม่ได้ระบุที่อยู่เซิร์ฟเวอร์');
+    if (k === 'anthropic') {
+      const r = await AI.http(AI.join(base, '/v1/models?limit=100'), { headers: AI.headers() }, 30000);
+      return (r.data || []).map(m => m.id);
+    }
+    if (k === 'gemini') {
+      const r = await AI.http(base + '/v1beta/models?pageSize=200', { headers: AI.headers() }, 30000);
+      return (r.models || []).filter(m => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes('generateContent')).map(m => String(m.name).replace(/^models\//, ''));
+    }
+    const r = await AI.http(base + '/models', { headers: AI.headers() }, 30000);
+    return (r.data || r.models || []).map(m => m.id || m.name).filter(Boolean).filter(id => !/embed|whisper|tts|dall-e|moderation|davinci|babbage|image|audio|realtime|transcribe/i.test(id));
+  },
+  headers() {
+    const k = AI.prov().kind, h = { 'content-type': 'application/json' };
+    if (k === 'anthropic') { h['x-api-key'] = AI.key; h['anthropic-version'] = '2023-06-01'; h['anthropic-dangerous-direct-browser-access'] = 'true'; }
+    else if (k === 'gemini') h['x-goog-api-key'] = AI.key;
+    else if (AI.key) h['authorization'] = 'Bearer ' + AI.key;
+    return h;
+  },
+
+  /** เรียกให้ตอบเป็นข้อความ  opts: {system,user,images:[{mime,data}],json,maxTokens,signal} */
+  async chat(opts) {
+    const why = AI.why(opts.skipConsent); if (why) throw new AIError('config', why);
+    const k = AI.prov().kind, base = AI.base(), model = AI.model(), imgs = opts.images || [], sys = opts.system || '';
+    if (imgs.length && !AI.prov().vision) throw new AIError('vision', 'ผู้ให้บริการ/โมเดลนี้ไม่รองรับรูปภาพ — วางเป็นข้อความแทน หรือเลือกผู้ให้บริการที่อ่านรูปได้ (Claude, Gemini, OpenAI)');
+    let text = '';
+    if (k === 'anthropic') {
+      const content = imgs.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.mime, data: i.data } })).concat([{ type: 'text', text: opts.user }]);
+      const r = await AI.http(AI.join(base, '/v1/messages'), { method: 'POST', headers: AI.headers(), body: JSON.stringify({ model, max_tokens: opts.maxTokens || 4096, system: sys, messages: [{ role: 'user', content }] }) }, 120000, opts.signal);
+      text = (r.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    } else if (k === 'gemini') {
+      const parts = [{ text: opts.user }].concat(imgs.map(i => ({ inlineData: { mimeType: i.mime, data: i.data } })));
+      const body = { systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts }] };
+      if (opts.json) body.generationConfig = { responseMimeType: 'application/json' };
+      const r = await AI.http(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: AI.headers(), body: JSON.stringify(body) }, 120000, opts.signal);
+      if (r.promptFeedback && r.promptFeedback.blockReason && !(r.candidates || []).length) throw new AIError('blocked', 'ผู้ให้บริการไม่ตอบเนื้อหานี้ (' + r.promptFeedback.blockReason + ')');
+      text = ((r.candidates || [])[0] && r.candidates[0].content && r.candidates[0].content.parts || []).map(p => p.text || '').join('');
+    } else {
+      const userContent = imgs.length ? [{ type: 'text', text: opts.user }].concat(imgs.map(i => ({ type: 'image_url', image_url: { url: `data:${i.mime};base64,${i.data}` } }))) : opts.user;
+      const r = await AI.http(base + '/chat/completions', { method: 'POST', headers: AI.headers(), body: JSON.stringify({ model, messages: [{ role: 'system', content: sys }, { role: 'user', content: userContent }] }) }, 120000, opts.signal);
+      const m = r.choices && r.choices[0] && r.choices[0].message;
+      text = m ? (typeof m.content === 'string' ? m.content : (m.content || []).map(p => p.text || '').join('')) : '';
+    }
+    text = String(text || '').trim();
+    if (!text) throw new AIError('empty', 'ผู้ให้บริการไม่ได้ส่งข้อความกลับมา ลองใหม่อีกครั้ง');
+    return text;
+  },
+
+  /** ทดสอบการเชื่อมต่อ: ดึงรายชื่อโมเดล ถ้าทำไม่ได้ให้ลองถามสั้น ๆ */
+  async test() {
+    let models = null, listErr = null;
+    try { models = await AI.listModels(); } catch (e) { listErr = e; }
+    if (models && models.length) return { ok: true, models };
+    if (AI.model()) { const t = await AI.chat({ system: 'ตอบสั้น ๆ', user: 'ตอบคำว่า OK เท่านั้น', maxTokens: 20, skipConsent: true }); return { ok: true, models: [], reply: t }; }
+    throw listErr || new AIError('empty', 'ไม่พบรายชื่อโมเดล — ระบุชื่อโมเดลเอง');
+  },
+
+  /** เลือกโมเดลเริ่มต้นที่เหมาะกับงานเขียนสั้น ๆ จากรายชื่อที่ผู้ให้บริการส่งมา */
+  autoPick(models) {
+    const k = AI.prov().kind, ok = re => models.find(m => re.test(m));
+    if (k === 'anthropic') return ok(/sonnet/i) || models[0] || '';
+    if (k === 'gemini') return models.find(m => /flash/i.test(m) && !/lite|image|tts|live|exp|thinking|audio|8b/i.test(m)) || ok(/flash/i) || models[0] || '';
+    if (k === 'openai' && /api\.openai\.com/.test(AI.base())) return ok(/^gpt-[\d.]+-?mini$/i) || ok(/^gpt-.*mini/i) || ok(/^gpt-/i) || models[0] || '';
+    return models[0] || '';
+  },
+
+  /** ถอด JSON จากคำตอบของโมเดล (ทนต่อ ```json และข้อความนำ/ท้าย) */
+  parseJSON(t) {
+    if (!t) return null; t = String(t).replace(/^﻿/, '').trim();
+    t = t.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+    try { return JSON.parse(t); } catch (e) { }
+    const a = t.search(/[\[{]/); if (a < 0) return null;
+    for (let b = t.length; b > a; b--) { const c = t[b - 1]; if (c !== '}' && c !== ']') continue; try { return JSON.parse(t.slice(a, b)); } catch (e) { } }
+    return null;
+  },
+
+  /** รูป → JPEG ย่อ (≤1600px) base64 สำหรับส่ง AI */
+  async fileToImage(file, maxSide) {
+    maxSide = maxSide || 1600;
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new AIError('image', 'เปิดรูปไม่ได้: ' + file.name)); i.src = url; });
+      const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * s), hh = Math.round(img.naturalHeight * s);
+      const c = document.createElement('canvas'); c.width = w; c.height = hh; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, hh); x.drawImage(img, 0, 0, w, hh);
+      const data = c.toDataURL('image/jpeg', 0.86).split(',')[1];
+      return { mime: 'image/jpeg', data, thumb: c.toDataURL('image/jpeg', 0.5), name: file.name };
+    } finally { URL.revokeObjectURL(url); }
+  },
+
+  /* ---------- ปกปิดข้อมูลส่วนบุคคลก่อนส่ง ---------- */
+  /** รายชื่อบุคคลที่ระบบรู้จัก (นักเรียนในแฟ้ม ผู้ควบคุม บุคลากร ผู้ปกครอง) */
+  knownPeople(F) {
+    const out = new Set(), add = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length >= 4) out.add(s); };
+    const person = (prefix, first, last) => { if (!first && !last) return; const fl = (first + ' ' + last).trim(); add(fl); add((prefix || '') + fl); add((prefix || '') + first + last); if (last && last.length >= 4) add(last); };
+    ((F && F.students) || []).forEach(s => { person(s.prefix, s.first, s.last); add(s.guardian); });
+    ((F && F.teachers) || []).forEach(t => add(t.name));
+    (Store.S.staff || []).forEach(p => { add(p.name); add(Staff.strip(p.name)); });
+    return Array.from(out).sort((a, b) => b.length - a.length);
+  },
+  makeMasker(names) {
+    const back = new Map(); let n = 0;
+    const tok = (kind, orig) => { for (const [t, o] of back) if (o === orig) return t; const t = `«${kind}${++n}»`; back.set(t, orig); return t; };
+    return {
+      mask(text) {
+        let s = String(text || '');
+        names.forEach(nm => { if (s.includes(nm)) s = s.split(nm).join(tok('ชื่อ', nm)); });
+        s = s.replace(/(?:\+66|0)\d{1,2}[- ]?\d{3}[- ]?\d{3,4}/g, m => tok('โทร', m));
+        s = s.replace(/\b\d[- ]?\d{4}[- ]?\d{5}[- ]?\d{2}[- ]?\d\b/g, m => tok('เลขบัตร', m));
+        return s;
+      },
+      unmask(text) {
+        let s = String(text || ''); const ents = Array.from(back.entries()).sort((a, b) => b[0].length - a[0].length);
+        ents.forEach(([t, o]) => { s = s.split(t).join(o); });
+        return s;
+      },
+      count() { return back.size; }
+    };
+  }
+};
+
+/* ---------- พรอมต์ ---------- */
+const AI_PROMPT = {
+  writer(style, masked) {
+    return `คุณเป็นผู้ช่วยงานสารบรรณของโรงเรียนไทย ช่วยเขียนและปรับข้อความในเอกสารราชการ (บันทึกข้อความ หนังสือถึงผู้ปกครอง ใบขออนุญาต ฯลฯ) ตามหลักการเขียนหนังสือราชการ
+
+กติกา:
+1. ตอบเฉพาะ "ข้อความที่จะนำไปใส่ในช่องนั้น" เท่านั้น ห้ามมีคำอธิบาย คำนำ หัวข้อ เครื่องหมาย markdown หรือเครื่องหมายคำพูดครอบ
+2. ใช้ภาษาราชการ สุภาพ กระชับ ตรงประเด็น ไม่ใช้ภาษาพูด ไม่ซ้ำคำ ใช้เลขอารบิก
+3. ในข้อความมีตัวแปรรูปแบบ {{ชื่อตัวแปร}} และบล็อกเงื่อนไข {{#if เงื่อนไข}}…{{else}}…{{/if}} — ต้องคงไว้ตามเดิมทุกตัวอักษร และใช้เฉพาะตัวแปรที่อยู่ในรายการเท่านั้น ห้ามประดิษฐ์ตัวแปรใหม่ ห้ามแทนตัวแปรด้วยค่าจริง (ระบบจะเติมให้เอง)
+4. ห้ามแต่งข้อเท็จจริงที่ไม่มีในข้อมูล (วันที่ ตัวเลข ชื่อบุคคล สถานที่ งบประมาณ เลขที่หนังสือ) ถ้าจำเป็นให้ใช้ตัวแปร หรือเว้นเป็นจุดไข่ปลา ........
+${masked ? '5. ข้อความในรูป «…» คือข้อมูลที่ปกปิดไว้ ให้คงไว้ตามเดิมทุกตัวอักษร\n' : ''}${style ? '\nธรรมเนียมการเขียนของโรงเรียนนี้ (ให้ยึดตาม):\n' + style.trim() + '\n' : ''}`;
+  },
+  extract(kind, today) {
+    const schema = {
+      students: '{"students":[{"prefix":"เด็กชาย|เด็กหญิง|นาย|นางสาว","first":"ชื่อ","last":"นามสกุล","cls":"ม.6/1","team":"","no":"","guardian":"","phone":""}]}',
+      staff: '{"staff":[{"name":"คำนำหน้า+ชื่อ+นามสกุล","position":"ตำแหน่ง","dept":"กลุ่มสาระ/ฝ่าย/งาน","phone":"","roles":["director|deputyAcademic|deputyGeneral|vehicleHead|head|teacher|driver"]}]}',
+      event: '{"event":{"eventName":"","eventDetail":"","roundName":"","placeName":"","placeFull":"","tambon":"","amphoe":"","province":"","dateStart":"YYYY-MM-DD","dateEnd":"YYYY-MM-DD","timeOut":"HH:MM","timeBack":"HH:MM","letterNo":"","memoNo":"","orderNo":"","orderDate":"YYYY-MM-DD","docDate":"YYYY-MM-DD"},"teachers":["ชื่อผู้ควบคุม"],"students":[{"prefix":"","first":"","last":"","cls":"ม.6/1","team":""}]}'
+    }[kind];
+    const rules = {
+      students: 'ดึง "รายชื่อนักเรียน" ทุกคนตามลำดับที่ปรากฏ แยกคำนำหน้า ชื่อ นามสกุล ชั้น/ห้อง (รูปแบบ ม.6/1) และทีมหรือกลุ่มถ้ามี ห้ามรวมชื่อครูหรือผู้ปกครองเป็นนักเรียน',
+      staff: 'ดึง "บุคลากรของโรงเรียน" ทุกคน เก็บคำนำหน้าไว้ในช่อง name ใส่ตำแหน่ง/กลุ่มสาระ/โทรศัพท์ตามที่ปรากฏ ช่อง roles ใส่เมื่อมีหลักฐานชัดเจนเท่านั้น (ผู้อำนวยการ=director, รองผู้อำนวยการกลุ่มบริหารวิชาการ=deputyAcademic, รองผู้อำนวยการกลุ่มอำนวยการ/บริหารทั่วไป=deputyGeneral, หัวหน้างานยานพาหนะ=vehicleHead, หัวหน้ากลุ่มสาระ=head, ครู=teacher, พนักงานขับรถ=driver) ไม่ชัดเจนให้เป็น []',
+      event: 'ดึง "ข้อมูลงาน/กิจกรรม" จากหนังสือเชิญ ประกาศ หรือข้อความ ได้แก่ ชื่อกิจกรรม สถานที่ วัน-เวลา เลขที่หนังสือ ผู้ควบคุม และรายชื่อนักเรียนที่ไปร่วม'
+    }[kind];
+    return `คุณเป็นผู้ช่วยงานธุรการโรงเรียนไทย หน้าที่: อ่านข้อความหรือรูปที่ให้ แล้วแปลงเป็นข้อมูลโครงสร้างเพื่อนำเข้าระบบ
+${rules}
+
+กติกา:
+- ตอบเป็น JSON ตามโครงสร้างนี้เท่านั้น ห้ามมีข้อความอื่นหรือ markdown: ${schema}
+- ห้ามเดาหรือแต่งข้อมูล ถ้าไม่พบให้ใส่ "" (หรือ [] สำหรับรายการ)
+- วันที่ให้เป็น ค.ศ. รูปแบบ YYYY-MM-DD (ถ้าเป็น พ.ศ. ให้ลบ 543) เวลาเป็น HH:MM 24 ชั่วโมง วันนี้คือ ${today}
+- รักษาการสะกดชื่อ-นามสกุลตามต้นฉบับทุกตัวอักษร (ถ้ารูปไม่ชัดให้เว้นช่องนั้น ไม่ต้องเดา)`;
+  }
+};
+
+/* ---------- ผู้ช่วยเขียน/ผู้ช่วยดึงข้อมูล ---------- */
+AI.WRITE_MODES = [
+  { id: 'draft', label: 'ร่างใหม่', hint: 'บอกสิ่งที่ต้องการสื่อ เช่น เหตุผลที่ขอไปราชการ เน้นว่านักเรียนผ่านการคัดเลือกระดับจังหวัด', base: false, need: true },
+  { id: 'formal', label: 'ปรับเป็นภาษาราชการ', hint: 'ไม่ต้องใส่คำสั่งก็ได้ หรือระบุน้ำเสียงที่ต้องการ', base: true },
+  { id: 'short', label: 'ทำให้กระชับ', hint: 'เช่น ไม่เกิน 3 บรรทัด', base: true },
+  { id: 'long', label: 'ขยายความ', hint: 'เช่น เพิ่มวัตถุประสงค์และประโยชน์ที่จะได้รับ', base: true },
+  { id: 'fix', label: 'ตรวจคำผิด', hint: 'แก้การสะกด วรรคตอน และการเรียบเรียงโดยไม่เปลี่ยนความหมาย', base: true },
+  { id: 'think', label: 'ช่วยคิดประเด็น', hint: 'บอกสถานการณ์คร่าว ๆ ผู้ช่วยจะเสนอประเด็นที่ควรมีในข้อความ (ไม่แก้ช่องให้)', base: true, think: true },
+];
+AI.MODE_TASK = {
+  draft: 'เขียนข้อความใหม่สำหรับช่องนี้ตามความต้องการด้านล่าง',
+  formal: 'เรียบเรียงข้อความปัจจุบันให้เป็นภาษาราชการที่สุภาพ ถูกต้องตามหลักการเขียนหนังสือราชการ โดยคงความหมายและตัวแปรเดิม',
+  short: 'ทำให้ข้อความปัจจุบันกระชับขึ้น คงสาระสำคัญและตัวแปรครบ',
+  long: 'ขยายความข้อความปัจจุบันให้สมบูรณ์ขึ้น เพิ่มเหตุผล/วัตถุประสงค์/ประโยชน์ตามความเหมาะสม โดยไม่แต่งข้อเท็จจริงใหม่',
+  fix: 'ตรวจและแก้คำผิด การสะกด วรรคตอน และการเรียบเรียง โดยไม่เปลี่ยนความหมาย คงตัวแปรครบ',
+  think: 'เสนอ "ประเด็นที่ควรมี" ในข้อความช่องนี้ เป็นข้อสั้น ๆ ไม่เกิน 6 ข้อ ขึ้นต้นแต่ละข้อด้วย "- " พร้อมเหตุผลสั้น ๆ ห้ามเขียนข้อความเต็มของช่อง'
+};
+/** ขอให้ AI เขียน/ปรับข้อความของช่องหนึ่ง  o: {mode,presetPrompt,instruction,current,F,tpl,field,V0} */
+AI.write = async function (o) {
+  const c = AI.cfg(), mode = AI.WRITE_MODES.find(m => m.id === o.mode) || null;
+  const names = c.maskNames ? AI.knownPeople(o.F) : [], mk = AI.makeMasker(names);
+  const M = s => c.maskNames ? mk.mask(s) : s;
+  const V0 = o.V0 || {}, groups = (typeof VAR_GROUPS !== 'undefined' ? VAR_GROUPS : []);
+  const showVal = ['กิจกรรม', 'สถานที่/วันเวลา'];
+  const cat = groups.map(([g, ks]) => `${g}: ` + ks.map(k => (showVal.includes(g) && c.sendEvent && V0[k] !== undefined && String(V0[k]).trim()) ? `{{${k}}}="${M(String(V0[k]).slice(0, 70))}"` : `{{${k}}}`).join('  ')).join('\n');
+  const extra = Object.keys(V0).filter(k => !groups.some(([, ks]) => ks.includes(k)));
+  const task = o.presetPrompt ? 'ทำตามคำสั่งด้านล่าง' : (AI.MODE_TASK[o.mode] || AI.MODE_TASK.draft);
+  const user = [
+    `เอกสาร: ${o.tpl ? o.tpl.name : ''}`, `ช่องที่กำลังแก้: ${o.field ? o.field.label : ''}`,
+    `ประเภทงาน: ${V0['ประเภทงาน'] || '-'}${c.sendEvent && V0['ชื่อกิจกรรม'] ? '' : ''}`,
+    `ตัวแปรที่ใช้ได้ (ระบบจะแทนค่าให้เอง):\n${cat}${extra.length ? '\nอื่น ๆ: ' + extra.map(k => `{{${k}}}`).join(' ') : ''}`,
+    o.current && (o.useBase !== false) ? `ข้อความปัจจุบันในช่อง:\n"""\n${M(o.current)}\n"""` : 'ข้อความปัจจุบันในช่อง: (ไม่ใช้เป็นฐาน)',
+    `งานที่ต้องทำ: ${task}`,
+    (o.presetPrompt || o.instruction) ? `คำสั่งเพิ่มเติมจากผู้ใช้:\n${M(o.presetPrompt ? o.presetPrompt + (o.instruction ? '\n' + o.instruction : '') : o.instruction)}` : ''
+  ].filter(Boolean).join('\n\n');
+  const raw = await AI.chat({ system: AI_PROMPT.writer(c.styleGuide, c.maskNames), user, signal: o.signal });
+  let out = c.maskNames ? mk.unmask(raw) : raw;
+  out = out.replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/i, '').trim();
+  if (!(mode && mode.think)) out = out.replace(/^["“”'«]+|["“”'»]+$/g, '').trim();
+  return { text: out, masked: mk.count() };
+};
+/** ตัวแปรในข้อความที่ระบบไม่รู้จัก (ตรวจทั้ง {{ตัวแปร}} และเงื่อนไขใน {{#if …}}) */
+AI.unknownVars = function (text, V0) {
+  const bad = new Set(), known = new Set(Object.keys(V0 || {}));
+  String(text || '').replace(/\{\{([^{}]+)\}\}/g, (m, inner) => {
+    inner = inner.trim(); if (inner === 'else' || inner === '/if') return m;
+    if (/^#if\s/.test(inner)) {
+      inner.slice(4).split('||').forEach(o => o.split('&&').forEach(part => { part = part.trim(); const mm = /^(.+?)\s*(==|!=|>=|<=|>|<)\s*(.+)$/.exec(part); const k = (mm ? mm[1] : part.replace(/^!/, '')).trim(); if (k && !known.has(k)) bad.add(k); }));
+    } else if (!known.has(inner)) bad.add(inner);
+    return m;
+  });
+  return Array.from(bad);
+};
+/** ลบ {{ตัวแปร}} ที่ไม่รู้จักออกจากข้อความ (เงื่อนไขที่ผิดให้ผู้ใช้แก้เอง) */
+AI.stripVars = function (text, bad) { return String(text || '').replace(/\{\{([^{}]+)\}\}/g, (m, inner) => bad.includes(inner.trim()) ? '' : m).replace(/ {2,}/g, ' '); };
+
+/** อ่านข้อความ/รูป → ข้อมูลโครงสร้าง  kind: students|staff|event */
+AI.extract = async function (kind, text, images, signal) {
+  const today = isoToday();
+  const noId = t => String(t || '').replace(/\b\d[- ]?\d{4}[- ]?\d{5}[- ]?\d{2}[- ]?\d\b/g, '[เลขบัตรปกปิด]');
+  const user = (text && text.trim() ? `ข้อความที่ให้:\n"""\n${noId(text.trim()).slice(0, 24000)}\n"""` : '') + (images && images.length ? `\n(แนบรูป ${images.length} รูป — อ่านเนื้อหาจากรูป)` : '');
+  const raw = await AI.chat({ system: AI_PROMPT.extract(kind, today), user: user || 'อ่านจากรูปที่แนบ', images, json: true, maxTokens: 8000, signal });
+  const j = AI.parseJSON(raw);
+  if (!j || typeof j !== 'object') throw new AIError('parse', 'อ่านคำตอบของ AI ไม่ได้ (ไม่ใช่รูปแบบข้อมูลที่ต้องการ) — ลองใหม่ หรือแยกข้อความให้สั้นลง');
+  return AI.normalize(kind, j);
+};
+const fixPrefixAdult = p => ({ 'น.ส.': 'นางสาว', 'ด.ช.': 'เด็กชาย', 'ด.ญ.': 'เด็กหญิง' }[String(p || '').trim()] || String(p || '').trim());
+AI.normDate = s => { s = String(s || '').trim(); const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); if (!m) return ''; let y = +m[1]; if (y > 2400) y -= 543; const p = n => String(n).padStart(2, '0'); return `${y}-${p(m[2])}-${p(m[3])}`; };
+AI.normTime = s => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(s || '').trim()); return m ? String(m[1]).padStart(2, '0') + ':' + m[2] : ''; };
+AI.normStudent = s => {
+  s = s || {}; const cls = s.cls ? normCls(String(s.cls)) : '';
+  return { id: uid(), prefix: fixPrefixAdult(s.prefix), first: String(s.first || '').trim(), last: String(s.last || '').trim(), cls, team: String(s.team || '').trim(), no: String(s.no || '').trim(), guardian: String(s.guardian || '').trim(), phone: String(s.phone || '').trim(), include: true };
+};
+AI.normStaff = p => {
+  p = p || {}; const roles = (Array.isArray(p.roles) ? p.roles : []).filter(r => STAFF_ROLES.some(x => x.id === r));
+  return { id: uid(), name: String(p.name || '').replace(/\s+/g, ' ').trim(), position: String(p.position || '').trim(), dept: String(p.dept || '').trim(), phone: String(p.phone || '').trim(), roles };
+};
+AI.normalize = function (kind, j) {
+  const arr = v => Array.isArray(v) ? v : [];
+  if (kind === 'students') return { students: arr(j.students || j).map(AI.normStudent).filter(s => s.first || s.last) };
+  if (kind === 'staff') return { staff: arr(j.staff || j).map(AI.normStaff).filter(p => p.name) };
+  const e = j.event || {}, ev = {};
+  ['eventName', 'eventDetail', 'roundName', 'placeName', 'placeFull', 'tambon', 'amphoe', 'province', 'letterNo', 'memoNo', 'orderNo'].forEach(k => { if (e[k] && String(e[k]).trim()) ev[k] = String(e[k]).trim(); });
+  ['dateStart', 'dateEnd', 'orderDate', 'docDate'].forEach(k => { const v = AI.normDate(e[k]); if (v) ev[k] = v; });
+  ['timeOut', 'timeBack'].forEach(k => { const v = AI.normTime(e[k]); if (v) ev[k] = v; });
+  return { event: ev, teachers: arr(j.teachers).map(t => typeof t === 'string' ? t : (t && t.name) || '').map(s => s.trim()).filter(Boolean), students: arr(j.students).map(AI.normStudent).filter(s => s.first || s.last) };
+};
+
+/* ===========================================================
+   ทะเบียนบุคลากร (หลังบ้าน)
+   =========================================================== */
+const STAFF_ROLES = [
+  { id: 'director', label: 'ผู้อำนวยการ', single: true, short: 'ผอ.' },
+  { id: 'deputyAcademic', label: 'รองผู้อำนวยการกลุ่มบริหารวิชาการ', single: true, short: 'รองวิชาการ' },
+  { id: 'deputyGeneral', label: 'รองผู้อำนวยการกลุ่มอำนวยการ', single: true, short: 'รองอำนวยการ' },
+  { id: 'vehicleHead', label: 'หัวหน้างานยานพาหนะ', single: true, short: 'หน.ยานพาหนะ' },
+  { id: 'head', label: 'หัวหน้ากลุ่มสาระฯ (ผู้ให้ความเห็นในใบขออนุญาต)', short: 'หน.กลุ่มสาระ' },
+  { id: 'teacher', label: 'ครู / ผู้ควบคุมนักเรียน (เลือกในแฟ้มได้)', short: 'ผู้ควบคุม' },
+  { id: 'driver', label: 'พนักงานขับรถ', short: 'พนง.ขับรถ' }
+];
+const DEFAULT_POSITIONS = ['ผู้อำนวยการโรงเรียน', 'รองผู้อำนวยการโรงเรียน', 'หัวหน้ากลุ่มสาระการเรียนรู้', 'หัวหน้างาน', 'ครู', 'ครูผู้ช่วย', 'ครูชำนาญการ', 'ครูชำนาญการพิเศษ', 'ครูเชี่ยวชาญ', 'พนักงานราชการ', 'ครูอัตราจ้าง', 'ครูพิเศษ', 'เจ้าหน้าที่ธุรการ', 'เจ้าหน้าที่การเงิน', 'เจ้าหน้าที่พัสดุ', 'พนักงานขับรถ', 'นักการภารโรง', 'ลูกจ้างประจำ'];
+const ADULT_PREFIXES = ['ว่าที่ร้อยตรีหญิง', 'ว่าที่ร้อยตรี', 'ว่าที่ ร.ต.หญิง', 'ว่าที่ ร.ต.', 'ผู้ช่วยศาสตราจารย์', 'ศาสตราจารย์', 'นางสาว', 'ด.ช.', 'ด.ญ.', 'น.ส.', 'นาง', 'นาย', 'ดร.', 'ผศ.', 'รศ.', 'ศ.', 'ว่าที่', 'พ.ต.', 'พ.ท.', 'ร.ต.อ.', 'จ.ส.อ.', 'ส.อ.', 'ครู'];
+const Staff = {
+  strip(name) { let s = String(name || '').replace(/[\s ]+/g, ''); for (const p of ADULT_PREFIXES.slice().sort((a, b) => b.length - a.length)) { const q = p.replace(/\s/g, ''); if (s.startsWith(q) && s.length > q.length + 2) { s = s.slice(q.length); break; } } return s; },
+  key(name) { return Staff.strip(name); },
+  find(S, name) { const k = Staff.key(name); return k ? (S.staff || []).find(p => Staff.key(p.name) === k) : null; },
+  /** สร้างทะเบียนจากรายการเดิม (ผู้ลงนาม/หัวหน้า/ครู/พนักงานขับรถ) ครั้งแรกที่ยังไม่มี */
+  ensure(S) {
+    if (!Array.isArray(S.positions) || !S.positions.length) S.positions = DEFAULT_POSITIONS.slice();
+    if (!S.ai) S.ai = DEFAULT_AI();
+    if (Array.isArray(S.staff)) { Staff.derive(S); return false; }
+    const list = [], idx = new Map();
+    const put = (name, patch, role) => {
+      name = String(name || '').trim(); if (!name) return; const k = Staff.key(name); let p = idx.get(k);
+      if (!p) { p = { id: uid(), name, position: '', dept: '', phone: '', roles: [] }; idx.set(k, p); list.push(p); }
+      Object.keys(patch).forEach(x => { if (patch[x]) p[x] = patch[x]; }); if (role && !p.roles.includes(role)) p.roles.push(role);
+    };
+    const sg = S.signers || {};
+    put(sg.director && sg.director.name, { position: 'ผู้อำนวยการโรงเรียน' }, 'director');
+    put(sg.deputyAcademic && sg.deputyAcademic.name, { position: 'รองผู้อำนวยการโรงเรียน' }, 'deputyAcademic');
+    put(sg.deputyGeneral && sg.deputyGeneral.name, { position: 'รองผู้อำนวยการโรงเรียน' }, 'deputyGeneral');
+    put(sg.vehicleHead && sg.vehicleHead.name, { position: 'หัวหน้างานยานพาหนะ' }, 'vehicleHead');
+    (S.heads || []).forEach(x => put(x.name, { position: 'หัวหน้ากลุ่มสาระการเรียนรู้', dept: x.dept }, 'head'));
+    (S.teachers || []).forEach(t => put(t.name, { position: t.position, dept: t.dept, phone: t.phone }, 'teacher'));
+    (S.drivers || []).forEach(d => put(d.name, { position: 'พนักงานขับรถ' }, 'driver'));
+    S.staff = list; Staff.derive(S); return true;
+  },
+  /** ทะเบียน → รายการที่แม่แบบเอกสารใช้ (ผู้ลงนาม/หัวหน้า/ครู/พนักงานขับรถ) */
+  derive(S) {
+    const st = S.staff || [], by = r => st.filter(p => (p.roles || []).includes(r));
+    S.signers = S.signers || {};
+    ['director', 'deputyAcademic', 'deputyGeneral', 'vehicleHead'].forEach(r => { const p = by(r)[0]; S.signers[r] = Object.assign({}, S.signers[r], { name: p ? p.name : '' }); });
+    const d = by('director')[0]; S.signers.director.title = (d && /รักษา|ปฏิบัติหน้าที่/.test(d.position || '')) ? String(d.position).trim() : '';
+    S.heads = by('head').map(p => ({ dept: p.dept || '', name: p.name }));
+    S.teachers = by('teacher').map(p => ({ id: p.id, name: p.name, position: p.position || 'ครู', dept: p.dept || '', phone: p.phone || '' }));
+    S.drivers = by('driver').map(p => ({ name: p.name }));
+  },
+  /** เพิ่มหลายคน: คนชื่อซ้ำ = ข้าม (หรืออัปเดตช่องที่ว่าง) ; คืนจำนวนที่เพิ่ม/อัปเดต */
+  addMany(S, people, defRoles) {
+    let added = 0, merged = 0; S.staff = S.staff || [];
+    people.forEach(p => {
+      const ex = Staff.find(S, p.name);
+      if (ex) { let ch = false; ['position', 'dept', 'phone'].forEach(k => { if (p[k] && !ex[k]) { ex[k] = p[k]; ch = true; } }); (p.roles || []).forEach(r => { if (!ex.roles.includes(r)) { Staff.giveRole(S, ex, r); ch = true; } }); if (ch) merged++; return; }
+      const np = { id: uid(), name: p.name, position: p.position || '', dept: p.dept || '', phone: p.phone || '', roles: [] };
+      S.staff.push(np); added++;
+      (p.roles && p.roles.length ? p.roles : (defRoles || [])).forEach(r => Staff.giveRole(S, np, r));
+    });
+    Staff.derive(S); return { added, merged };
+  },
+  /** ให้หน้าที่ (หน้าที่แบบมีคนเดียวจะย้ายมาจากคนเดิม) */
+  giveRole(S, p, role) {
+    const def = STAFF_ROLES.find(r => r.id === role); if (!def) return;
+    if (def.single) (S.staff || []).forEach(o => { if (o !== p) o.roles = (o.roles || []).filter(x => x !== role); });
+    if (!p.roles.includes(role)) p.roles.push(role);
+  },
+  csv(S) {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', lab = id => (STAFF_ROLES.find(r => r.id === id) || {}).short || id;
+    const rows = [['ชื่อ-สกุล', 'ตำแหน่ง', 'กลุ่มสาระ/ฝ่าย', 'โทรศัพท์', 'หน้าที่ในเอกสาร']].concat((S.staff || []).map(p => [p.name, p.position, p.dept, p.phone, (p.roles || []).map(lab).join(' / ')]));
+    return '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n');
+  }
+};
+
+/* ---------- แยกข้อความบุคลากรแบบง่าย (ไม่ใช้ AI) ---------- */
+const POS_RE = /(ผู้อำนวยการ|รองผู้อำนวยการ|ครู|พนักงาน|เจ้าหน้าที่|ธุรการ|หัวหน้า|ผู้ช่วย|ลูกจ้าง|นักการ|คนขับ|ภารโรง|การเงิน|พัสดุ|บรรณารักษ์)/;
+const DEPT_RE = /(กลุ่มสาระ|กลุ่ม|ฝ่าย|งาน|แผนก|สาระ|วิชา)/;
+const PHONE_RE = /(?:\+66|0)\d{1,2}[- ]?\d{3}[- ]?\d{3,4}/;
+function parseStaffLine(line) {
+  line = String(line || '').replace(/[ ​]/g, ' ').trim(); if (!line) return null;
+  line = line.replace(/^\d+[\.\)]\s*/, '');
+  const ph = PHONE_RE.exec(line); let phone = ''; if (ph) { phone = ph[0]; line = line.replace(ph[0], ' ').trim(); }
+  let cols = line.includes('\t') ? line.split('\t') : (/[,|;]/.test(line) ? line.split(/[,|;]/) : null);
+  let name = '', rest = [];
+  const take = s => { s = s.trim(); let pre = ''; for (const p of ADULT_PREFIXES.slice().sort((a, b) => b.length - a.length)) { if (s.startsWith(p)) { pre = p; break; } } return pre; };
+  if (cols) { cols = cols.map(c => c.trim()).filter(Boolean); name = cols[0] || ''; rest = cols.slice(1); }
+  else {
+    const toks = line.split(/\s+/).filter(Boolean); if (!toks.length) return null;
+    const pre = take(toks[0]); let nm;
+    if (pre && toks[0].length === pre.length) nm = [toks.shift(), toks.shift() || '', toks.shift() || ''].join(' ');
+    else if (pre) nm = [toks.shift(), toks.shift() || ''].join(' ');
+    else nm = [toks.shift(), toks.shift() || ''].join(' ');
+    name = nm.replace(/\s+/g, ' ').trim(); rest = toks.length ? [toks.join(' ')] : [];
+  }
+  name = name.replace(/^(\S+?)\s+(\S+)$/, (m, a, b) => ADULT_PREFIXES.includes(a) ? a + b : m);
+  let position = '', dept = '';
+  rest.forEach(c => { if (!c) return; if (PHONE_RE.test(c)) { phone = phone || (PHONE_RE.exec(c) || [''])[0]; return; } if (DEPT_RE.test(c) && !/^ครู/.test(c) && !/^(ผู้อำนวยการ|รองผู้อำนวยการ|หัวหน้า)/.test(c)) dept = dept ? dept + ' ' + c : c; else if (POS_RE.test(c) && !position) position = c; else if (!position) position = c; else dept = dept ? dept + ' ' + c : c; });
+  if (!name || name.length < 3) return null;
+  return { id: uid(), name, position, dept, phone, roles: [] };
+}
+const Parse = {
+  students(text) { return String(text || '').split(/\r?\n/).map(parseStudentLine).filter(s => s && (s.first || s.last)); },
+  staff(text) { return String(text || '').split(/\r?\n/).map(parseStaffLine).filter(Boolean); }
+};
+
+/* ===========================================================
+   ตรวจความพร้อมของแฟ้ม (ไม่ใช้ AI)
+   =========================================================== */
+const Checks = {
+  run(F) {
+    const S = Store.S, out = [], d = F.d || {}, T = F.teachers || [], sts = (F.students || []).filter(s => s.include !== false);
+    const add = (level, text, tab) => out.push({ level, text, tab });
+    if (!sts.length) add('bad', 'ยังไม่มีรายชื่อนักเรียนที่ร่วมงาน', 'students');
+    else {
+      const nocls = sts.filter(s => !s.cls).length; if (nocls) add('warn', `นักเรียน ${nocls} คนยังไม่ระบุชั้น/ห้อง`, 'students');
+      const nm = sts.filter(s => !s.first || !s.last).length; if (nm) add('warn', `นักเรียน ${nm} คนมีชื่อหรือนามสกุลไม่ครบ`, 'students');
+      const seen = new Map(); sts.forEach(s => { const k = (s.first + ' ' + s.last).replace(/\s+/g, ' ').trim(); if (k.length > 1) seen.set(k, (seen.get(k) || 0) + 1); });
+      const dup = Array.from(seen.entries()).filter(([, n]) => n > 1).map(([k]) => k); if (dup.length) add('warn', 'ชื่อนักเรียนซ้ำ: ' + dup.slice(0, 3).join(', ') + (dup.length > 3 ? ' …' : ''), 'students');
+    }
+    if (!T.length || !T[0].name) add('bad', 'ยังไม่ได้ระบุผู้ขออนุญาต/ครูผู้ควบคุม', 'info');
+    if (!d.eventName) add('bad', 'ยังไม่ได้ใส่ชื่อกิจกรรม', 'info');
+    if (!d.placeName && !d.placeFull) add('warn', 'ยังไม่ได้ใส่สถานที่', 'info');
+    if (!d.dateStart) add('bad', 'ยังไม่ได้ระบุวันที่เริ่ม', 'info');
+    else if (d.dateEnd && d.dateEnd < d.dateStart) add('bad', 'วันที่สิ้นสุดอยู่ก่อนวันที่เริ่ม', 'info');
+    else if (d.docDate && d.docDate > d.dateStart) add('warn', 'วันที่ในเอกสารอยู่หลังวันเดินทาง', 'info');
+    const uses = k => F.docs.some(x => x.on && TEMPLATES[x.tpl] && (TEMPLATES[x.tpl].uses || []).includes(k));
+    if (uses('letterNo') && !d.letterNo) add('warn', 'ยังไม่ได้ใส่เลขที่หนังสือ (ใช้ในหนังสือถึงผู้ปกครอง)', 'info');
+    const sg = S.signers || {};
+    ['director:ผู้อำนวยการ', 'deputyAcademic:รองผู้อำนวยการกลุ่มบริหารวิชาการ', 'deputyGeneral:รองผู้อำนวยการกลุ่มอำนวยการ'].forEach(x => { const [k, lab] = x.split(':'); const n = (sg[k] && sg[k].name) || ''; if (!n) add('warn', `ยังไม่ได้กำหนด${lab}ในหน้าตั้งค่า › บุคลากร`, 'settings'); else if (/ตัวอย่าง/.test(n)) add('warn', `${lab}ยังเป็นชื่อตัวอย่าง (“${n}”) — แก้ที่ตั้งค่า › บุคลากร`, 'settings'); });
+    if (/ตัวอย่าง/.test((S.school && S.school.name) || '')) add('warn', 'ชื่อโรงเรียนยังเป็นค่าตัวอย่าง — แก้ที่ตั้งค่า › โรงเรียน', 'settings');
+    return out;
   }
 };
 
@@ -2609,7 +3128,7 @@ UI.home = function () {
     });
   }
   renderFolderList();
-  wrap.append(h('div.note', { style: { marginTop: '22px' } }, ic('drive'), 'ข้อมูลเก็บในเครื่องนี้เท่านั้น (ไม่ส่งขึ้นอินเทอร์เน็ต) — ถ้าจะย้ายไปใช้อีกเครื่อง ให้ใช้ ',
+  wrap.append(h('div.note', { style: { marginTop: '22px' } }, ic('drive'), 'ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ตเว้นแต่ท่านเปิดผู้ช่วย AI แล้วกดใช้เอง — ถ้าจะย้ายไปใช้อีกเครื่อง ให้ใช้ ',
     h('a', { href: '#/settings' }, 'ตั้งค่า › สำรอง/นำเข้าข้อมูล')));
   root.append(wrap); return root;
 };
@@ -2673,6 +3192,7 @@ UI.folder = function () {
 /* ---------- แท็บ: ข้อมูลกิจกรรม ---------- */
 function tabInfo(F) {
   const S = Store.S, box = h('div');
+  box.append(h('div.aibar', h('div.aibar-t', ic('sparkle'), h('div', h('b', 'ให้ AI ช่วยกรอกข้อมูลงาน'), h('div.sm.mute', 'วางข้อความหรือถ่ายรูปหนังสือเชิญ/ประกาศ แล้วตรวจก่อนใส่ลงแฟ้ม'))), h('button.btn.tonal', { onclick: () => AIUI.extractDlg('event', { F }) }, ic('sparkle'), 'อ่านจากหนังสือ/ข้อความ')));
   box.append(h('div.card', h('div.grid.g2',
     h('div.field', h('label', 'ลักษณะงาน'), h('select', { onchange: e => { F.jobType = e.target.value; const j = S.jobTypes[F.jobType]; if (j) { F.d.purposeKind = j.purposeKind; F.d.purposeOther = j.purposeText; } commit(); UI.render(); } }, Object.entries(S.jobTypes).map(([k, v]) => h('option', { value: k, selected: F.jobType === k }, v.label))), h('div.help', 'เลือกแล้วระบบปรับข้อความ "เรื่อง" และจุดประสงค์ไปราชการให้เหมาะกับงาน (แก้ได้ในตั้งค่า)')),
     h('div.note', ic('info'), ' ข้อมูลในหน้านี้ใช้ร่วมกับทุกเอกสารในแฟ้ม — แก้ที่เดียว ทุกฉบับเปลี่ยนตาม ส่วนเอกสารใดต้องการค่าต่างออกไป ให้เข้าไปแก้ในเอกสารนั้น (ช่องจะเป็นสีเหลืองทอง)'))));
@@ -2703,7 +3223,7 @@ function tabStudents(F) {
   const clsList = sortCls(Array.from(new Set(F.students.map(s => s.cls).filter(Boolean))));
   box.append(h('div.card',
     h('div.row.sb', h('div', h('b', { style: { fontSize: '20px' } }, `นักเรียน ${F.students.filter(s => s.include !== false).length}/${F.students.length} คน`), h('div.sm.mute', clsList.map(c => `${c} (${F.students.filter(s => s.cls === c).length})`).join(' • ') || 'ยังไม่มีรายชื่อ')),
-      h('div.row', h('button.btn.pri', { onclick: () => { const s = { id: uid(), prefix: 'นาย', first: '', last: '', cls: UI.lastCls || '', team: '', no: '', guardian: '', phone: '', include: true }; F.students.push(s); commit(); UI.sfocus = s.id; UI.render(); } }, ic('plus'), 'เพิ่มนักเรียน'), h('button.btn', { onclick: () => bulkDlg(F) }, ic('upload'), 'วางรายชื่อหลายคน'))),
+      h('div.row', h('button.btn.pri', { onclick: () => { const s = { id: uid(), prefix: 'นาย', first: '', last: '', cls: UI.lastCls || '', team: '', no: '', guardian: '', phone: '', include: true }; F.students.push(s); commit(); UI.sfocus = s.id; UI.render(); } }, ic('plus'), 'เพิ่มนักเรียน'), h('button.btn', { onclick: () => bulkDlg(F) }, ic('upload'), 'วางรายชื่อหลายคน'), h('button.btn.tonal', { onclick: () => AIUI.extractDlg('students', { F }) }, ic('sparkle'), 'อ่านจากรูป/ข้อความ (AI)'))),
     clsList.length ? h('div.pillbar', { style: { marginTop: '10px' } }, h('button.pill' + (!filt ? '.on' : ''), { onclick: () => { UI.sfilt = ''; UI.render(); } }, 'ทั้งหมด'), clsList.map(c => h('button.pill' + (filt === c ? '.on' : ''), { onclick: () => { UI.sfilt = c; UI.render(); } }, c))) : null));
   const list = h('div.card', { style: { padding: '4px 10px' } });
   list.append(h('div.srow.head', h('span'), h('span', 'คำนำหน้า'), h('span', 'ชื่อ'), h('span', 'นามสกุล'), h('span', 'ห้อง'), h('span', 'ทีม'), h('span')));
@@ -2748,7 +3268,7 @@ function tabDocs(F) {
     { icon: 'download', label: 'ZIP: Word แยกไฟล์ทุกฉบับ (รายคน)', fn: () => Exporter.folder(F, null, 'docx', 'zipall') }, { icon: 'download', label: 'ZIP: PDF แยกไฟล์ทุกฉบับ (รายคน)', fn: () => Exporter.folder(F, null, 'pdf', 'zipall') }]);
   box.append(h('div.card', h('div.row.sb', h('div', h('b', { style: { fontSize: '18px' } }, `เอกสารในแฟ้ม ${F.docs.filter(d => d.on).length}/${F.docs.length} ฉบับ`), h('div.sm.mute', `ออกจริง ${nOut} ฉบับ สำหรับนักเรียน ${F.students.filter(s => s.include !== false).length} คน`)),
     h('div.row', h('button.btn.pri', { onclick: exportMenu }, ic('download'), 'ส่งออกทั้งชุด', ic('down')), h('button.btn', { onclick: () => addDocDlg(F) }, ic('plus'), 'เพิ่มเอกสาร')))));
-  if (!F.students.length) box.append(h('div.note.warn', { style: { marginTop: '10px' } }, ic('alert'), 'ยังไม่มีรายชื่อนักเรียน — ', h('a', { href: `#/f/${F.id}/students` }, 'เพิ่มนักเรียน'), ' เพื่อให้ชื่อขึ้นในเอกสาร'));
+  box.append(AIUI.checksCard(F));
   const list = h('div', { style: { marginTop: '12px' } });
   items.forEach(({ doc, res }, i) => {
     const t = TEMPLATES[doc.tpl], skipped = !!res.skipped && !doc.force, [stT, stC] = STATUS[doc.status] || STATUS.draft;
@@ -2824,7 +3344,7 @@ function docTexts(F, doc, tpl, onEdit) {
     const rst = h('button.chip.gold', { style: { display: changed ? '' : 'none' }, onclick: () => { delete doc.text[t.key]; commit(); UI.render(); } }, '↺ คืนข้อความเดิม');
     const ins = h('select', { onchange: e => { if (!e.target.value) return; const tok = e.target.value.startsWith('#if') ? '{{#if ' + e.target.value.slice(4) + '}}…{{else}}…{{/if}}' : '{{' + e.target.value + '}}'; const s = ta.selectionStart || ta.value.length; ta.value = ta.value.slice(0, s) + tok + ta.value.slice(ta.selectionEnd || s); ta.dispatchEvent(new Event('input')); e.target.value = ''; ta.focus(); } },
       h('option', { value: '' }, '＋ แทรกตัวแปร…'), VAR_GROUPS.map(([g, ks]) => h('optgroup', { label: g }, ks.map(k => h('option', { value: k }, `${k}  →  ${String(V0[k] === undefined ? '' : V0[k]).slice(0, 28)}`)))), h('optgroup', { label: 'เงื่อนไข' }, h('option', { value: '#if จำนวนวัน>1' }, 'ถ้าหลายวัน…'), h('option', { value: '#if จำนวนทีม>0' }, 'ถ้ามีทีม…'), h('option', { value: '#if เบิกเบี้ยเลี้ยง' }, 'ถ้าขอเบี้ยเลี้ยง…'), h('option', { value: '#if จำนวนนักเรียน>1' }, 'ถ้านักเรียนหลายคน…')));
-    box.append(h('div.fl', h('div.top', h('label.lbl', t.label), rst), ta, h('div.vars', ins)));
+    box.append(h('div.fl', h('div.top', h('label.lbl', t.label), rst), ta, h('div.vars', ins, h('button.btn.sm.tonal', { type: 'button', onclick: () => AIUI.writer({ F, doc, tpl, t, ta, V0 }) }, ic('sparkle'), 'ผู้ช่วยเขียน'))));
   });
   return box;
 }
@@ -2910,13 +3430,12 @@ UI.settings = function () {
   root.append(h('div.appbar', h('button.ibtn.back', { onclick: () => go('#/'), 'aria-label': 'กลับ' }, ic('back')), h('h1', 'ตั้งค่า')));
   const wrap = h('div.wrap'), sv = () => Store.touch();
   const txt = (label, obj, key, o) => h('div.field', h('label', label), h('input', Object.assign({ type: 'text', value: obj[key] || '', oninput: e => { obj[key] = e.target.value; sv(); } }, o || {})));
-  const ACCI = { '🏫': 'school', '✍️': 'pen', '👥': 'users', '🧑‍🏫': 'users', '🚐': 'car', '🏷️': 'tag', '🖨️': 'sliders', '💾': 'drive' };
+  const ACCI = { '🏫': 'school', '✍️': 'pen', '👥': 'users', '🧑‍🏫': 'users', '🚐': 'car', '🏷️': 'tag', '🖨️': 'sliders', '💾': 'drive', '✨': 'sparkle' };
   const acc = (title, open, ...kids) => { const m = title.match(/^(\S+) (.*)$/); return h('details.acc', { open }, h('summary', h('span.si', ic(ACCI[m[1]] || 'doc')), h('span.st', m[2])), h('div.in', ...kids)); };
   wrap.append(h('div.note', { style: { marginBottom: '12px' } }, 'ตั้งค่าครั้งเดียว ใช้กับทุกแฟ้ม — ชื่อผู้บริหาร/โรงเรียนจะถูกเติมในช่องลงนามของทุกฟอร์มอัตโนมัติ'));
   wrap.append(acc('🏫 โรงเรียน', true, h('div.grid.g2', txt('ชื่อโรงเรียน', S.school, 'name'), txt('จังหวัด (เช่น จังหวัดเพชรบุรี)', S.school, 'province'), txt('อำเภอ (ไม่ต้องมีคำว่า "อำเภอ")', S.school, 'amphoe'), txt('รหัสไปรษณีย์', S.school, 'postcode'), txt('โทรศัพท์', S.school, 'tel'), txt('โทรสาร', S.school, 'fax'), txt('หน่วยงานผู้ออกหนังสือ', S.school, 'unit', { placeholder: 'เช่น กลุ่มวิชาการ' }))));
-  wrap.append(acc('✍️ ผู้ลงนามประจำ', true, h('div.grid.g2', txt('ผู้อำนวยการ', S.signers.director, 'name'), txt('รองผู้อำนวยการกลุ่มบริหารวิชาการ', S.signers.deputyAcademic, 'name'), txt('รองผู้อำนวยการกลุ่มอำนวยการ', S.signers.deputyGeneral, 'name'), txt('หัวหน้างานยานพาหนะ', S.signers.vehicleHead, 'name'))));
-  wrap.append(acc('👥 หัวหน้ากลุ่มสาระ', false, listEditor(S.heads, [['dept', 'ชื่อกลุ่มสาระ (เต็ม)'], ['name', 'ชื่อหัวหน้า']], () => ({ dept: '', name: '' }), sv)));
-  wrap.append(acc('🧑‍🏫 รายชื่อครู/ผู้ควบคุม', false, listEditor(S.teachers, [['name', 'ชื่อ-สกุล'], ['position', 'ตำแหน่ง'], ['dept', 'กลุ่มสาระ'], ['phone', 'โทรศัพท์']], () => ({ id: uid(), name: '', position: 'ครู', dept: '', phone: '' }), sv)));
+  wrap.append(acc('👥 บุคลากรและตำแหน่ง', true, h('p.sm.mute', { style: { marginTop: 0 } }, 'ทะเบียนเดียวใช้ทั้งระบบ — ผู้ลงนาม หัวหน้ากลุ่มสาระ ครูผู้ควบคุม และพนักงานขับรถ ถูกสร้างจากรายการนี้ให้อัตโนมัติ'), AIUI.staffPanel()));
+  wrap.append(acc('✨ ผู้ช่วย AI', false, AIUI.cfgForm()));
   wrap.append(acc('🚐 ยานพาหนะและพนักงานขับรถ', false, h('div.lbl', 'ทะเบียนรถโรงเรียน'), listEditor(S.vehicles, [['plate', 'ทะเบียน'], ['kind', 'ชนิด เช่น (ปิคอัพ)']], () => ({ plate: '', kind: '' }), sv), h('div.lbl', { style: { marginTop: '12px' } }, 'พนักงานขับรถ'), listEditor(S.drivers, [['name', 'ชื่อ']], () => ({ name: '' }), sv)));
   // ลักษณะงาน
   const jt = h('div');
@@ -2936,7 +3455,7 @@ UI.settings = function () {
   wrap.append(acc('💾 สำรอง / นำเข้า / ล้างข้อมูล', true, h('p.sm.mute', { style: { marginTop: 0 } }, 'ข้อมูลทั้งหมดอยู่ในเครื่องนี้ ควรสำรองเป็นระยะ และใช้ไฟล์สำรองเพื่อย้ายระหว่างคอมพิวเตอร์ ↔ iPad'),
     h('div.row', h('button.btn.pri', { onclick: async () => { await saveFile(await Store.exportBackup(false), `สำรองข้อมูล_${isoToday()}.docsys.json`); toast('สำรองข้อมูลแล้ว', 'ok'); } }, ic('download'), 'สำรองข้อมูล'), h('button.btn', { onclick: async () => { Busy.show('กำลังรวมไฟล์สแกน…'); const b = await Store.exportBackup(true); Busy.hide(); await saveFile(b, `สำรองข้อมูล+สแกน_${isoToday()}.docsys.json`); } }, ic('download'), 'สำรอง + ไฟล์สแกน'), h('button.btn', { onclick: () => imp.click() }, ic('upload'), 'นำเข้าไฟล์สำรอง/ข้อมูลโรงเรียน'), imp,
       h('button.btn.danger', { onclick: async () => { if (await confirmDlg('ล้างข้อมูลทั้งหมดในเครื่องนี้ (แฟ้ม ตั้งค่า ไฟล์สแกน)?\nแนะนำให้สำรองก่อน', 'ล้างทั้งหมด', true)) { for (const f of Store.state.folders) for (const s of f.scans || []) await Store.delScan(s.id); Store.state.settings = DEFAULT_SETTINGS(); Store.state.folders = []; Store.touch(); await Store.flush(); UI.render(); } } }, ic('trash'), 'ล้างข้อมูลทั้งหมด'))));
-  wrap.append(h('div.xs.mute', { style: { textAlign: 'center', margin: '16px 0' } }, 'ระบบเอกสารธุรการ • ฟอนต์ Sarabun (SIL OFL 1.1) • ทำงานในเบราว์เซอร์ ไม่ส่งข้อมูลออกนอกเครื่อง'));
+  wrap.append(h('div.xs.mute', { style: { textAlign: 'center', margin: '16px 0' } }, 'ระบบเอกสารธุรการ • ฟอนต์ Sarabun (SIL OFL 1.1) • ทำงานในเบราว์เซอร์ ไม่ส่งข้อมูลออกนอกเครื่อง เว้นแต่เปิดใช้ผู้ช่วย AI'));
   root.append(wrap); return root;
 };
 function listEditor(arr, cols, mk, sv) {
@@ -2972,6 +3491,306 @@ UI.init = function () {
     }
   });
   UI.render();
+};
+
+/* ---- 72-ai-ui ---- */
+'use strict';
+/* ===========================================================
+   72-ai-ui.js — หน้าจอผู้ช่วย AI • ทะเบียนบุคลากร • ตรวจความพร้อม
+   =========================================================== */
+Object.assign(ICON, {
+  sparkle: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8zM5 3l.6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6z',
+  key: 'M14 10a4 4 0 11-3.9 5H8l-1 1.5L5.5 15 4 16.5V13l6-2.9A4 4 0 0114 10zM15.5 12.5h.01',
+  list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'
+});
+const AIUI = {};
+const aiDest = () => AI.cfg().provider === 'custom' ? 'เซิร์ฟเวอร์ ' + (AI.base().replace(/^https?:\/\//, '').split('/')[0] || 'ที่ตั้งไว้') : AI.prov().name;
+const aiNote = (kind, msg) => h('div.note' + (kind ? '.' + kind : ''), ic(kind === 'ok' ? 'check' : kind === 'warn' ? 'alert' : 'info'), msg);
+const padIso = s => String(s || '');
+
+/* ---------- ฟอร์มตั้งค่า AI (ใช้ทั้งในหน้าตั้งค่าและตอนเปิดใช้ครั้งแรก) ---------- */
+AIUI.cfgForm = function (onChange) {
+  const c = Store.S.ai, sv = () => { Store.touch(); if (onChange) onChange(); };
+  const box = h('div'), dl = h('datalist#dl-ai-models');
+  const fill = list => { dl.innerHTML = ''; list.forEach(m => dl.appendChild(h('option', { value: m }))); };
+  const draw = () => {
+    box.innerHTML = ''; const P = AI.prov(), custom = c.provider === 'custom';
+    const status = h('div', { style: { marginTop: '10px', display: 'none' } });
+    const show = (kind, msg) => { status.style.display = ''; status.className = 'note' + (kind ? ' ' + kind : ''); status.replaceChildren(ic(kind === 'ok' ? 'check' : kind === 'warn' ? 'alert' : 'info'), msg); };
+    const keyInp = h('input', { type: 'password', autocomplete: 'off', spellcheck: false, placeholder: P.keyPh, value: AI.key, oninput: e => { AI.key = e.target.value.trim(); }, onchange: e => { AI.saveKey(e.target.value); sv(); } });
+    const modelInp = h('input', { type: 'text', list: 'dl-ai-models', value: c.model || '', placeholder: P.model || 'ชื่อโมเดล (กด "ทดสอบ" เพื่อดึงรายชื่อ)', oninput: e => { c.model = e.target.value.trim(); sv(); } });
+    const testBtn = h('button.btn', { type: 'button', onclick: async () => {
+      testBtn.disabled = true; show('', 'กำลังทดสอบการเชื่อมต่อ…');
+      try {
+        await AI.saveKey(AI.key); const r = await AI.test();
+        if (r.models.length) { fill(r.models); if (!c.model && !P.model) { c.model = AI.autoPick(r.models); modelInp.value = c.model; sv(); } show('ok', `เชื่อมต่อสำเร็จ — พบ ${r.models.length} โมเดล (เลือกได้จากช่องโมเดล)`); }
+        else show('ok', 'เชื่อมต่อสำเร็จ' + (r.reply ? ' — ตอบกลับ: ' + r.reply : ''));
+      } catch (err) { show('warn', err.message || String(err)); }
+      testBtn.disabled = false;
+    } }, ic('flash'), 'ทดสอบการเชื่อมต่อ');
+    box.append(
+      h('label.chk', h('input', { type: 'checkbox', checked: !!c.consent, onchange: e => { c.consent = e.target.checked; sv(); } }), h('b', 'เปิดใช้ผู้ช่วย AI')),
+      h('div.help.sm.mute', { style: { margin: '2px 0 12px 32px' } }, 'ระบบจะส่งข้อความ/รูปที่เกี่ยวข้องกับงานนั้น ไปยังผู้ให้บริการที่เลือกด้านล่างโดยตรงจากเครื่องนี้ เฉพาะเมื่อท่านกดปุ่มที่มีเครื่องหมาย ✦ เท่านั้น — ไม่ผ่านเซิร์ฟเวอร์ของระบบนี้ และไม่ส่งอะไรเลยเมื่อไม่ได้กด'),
+      h('div.grid.g2',
+        h('div.field', h('label', 'ผู้ให้บริการ'), h('select', { onchange: e => { c.provider = e.target.value; c.base = ''; c.model = ''; sv(); fill([]); draw(); } }, Object.entries(AI_PROVIDERS).map(([k, v]) => h('option', { value: k, selected: c.provider === k }, v.name))),
+          P.link ? h('div.help', 'รับคีย์ API ได้ที่ ', h('a', { href: P.link, target: '_blank', rel: 'noopener noreferrer' }, P.link.replace(/^https:\/\//, ''))) : null),
+        h('div.field', h('label', custom ? 'ที่อยู่เซิร์ฟเวอร์ (Base URL) — จำเป็น' : 'ที่อยู่เซิร์ฟเวอร์ (ใช้ค่าปริยายได้)'), h('input', { type: 'url', value: c.base || '', placeholder: P.base || 'https://ai.โรงเรียน.ac.th/v1', oninput: e => { c.base = e.target.value.trim(); sv(); } }),
+          h('div.help', custom ? 'ใช้กับ Ollama / LM Studio ในเครื่อง หรือพร็อกซีที่โรงเรียนตั้งเอง — ต้องรองรับรูปแบบ /chat/completions' : 'เว้นว่างไว้เพื่อใช้ค่าของผู้ให้บริการ')),
+        h('div.field', h('label', 'คีย์ API' + (P.optionalKey ? ' (ไม่บังคับ)' : '')), h('div.row', { style: { flexWrap: 'nowrap' } }, h('div.grow', keyInp), h('button.btn', { type: 'button', title: 'แสดง/ซ่อนคีย์', 'aria-label': 'แสดงหรือซ่อนคีย์', onclick: () => { keyInp.type = keyInp.type === 'password' ? 'text' : 'password'; } }, ic('eye'))),
+          h('div.help', 'เก็บไว้ในเครื่องนี้เท่านั้น ไม่รวมในไฟล์สำรอง และไม่ถูกส่งไปที่อื่นนอกจากผู้ให้บริการข้างต้น')),
+        h('div.field', h('label', 'โมเดล'), modelInp, dl, h('div.help', P.model ? 'ค่าปริยาย: ' + P.model : 'กด "ทดสอบการเชื่อมต่อ" เพื่อดึงรายชื่อโมเดลของบัญชีท่าน'))),
+      h('div.row', { style: { marginTop: '10px' } }, testBtn, h('button.btn.ghost', { type: 'button', onclick: async () => { AI.key = ''; await AI.saveKey(''); sv(); draw(); toast('ลบคีย์ออกจากเครื่องแล้ว', 'ok'); } }, ic('trash'), 'ลบคีย์ออกจากเครื่องนี้')),
+      status,
+      h('div.panel', { style: { marginTop: '14px', background: 'var(--blue-tint)', border: '1px solid #d6def6' } },
+        h('label.chk', h('input', { type: 'checkbox', checked: c.maskNames !== false, onchange: e => { c.maskNames = e.target.checked; sv(); } }), 'ปกปิดชื่อนักเรียน/บุคลากร เบอร์โทร และเลขบัตรประชาชน ก่อนส่งให้ AI ช่วยเขียน (แนะนำ)'),
+        h('div.help.sm.mute', { style: { margin: '0 0 8px 32px' } }, 'ระบบแทนชื่อด้วยรหัส เช่น «ชื่อ1» แล้วใส่ชื่อจริงกลับเข้าไปเองเมื่อได้คำตอบ'),
+        h('label.chk', h('input', { type: 'checkbox', checked: c.sendEvent !== false, onchange: e => { c.sendEvent = e.target.checked; sv(); } }), 'ส่งชื่อกิจกรรม สถานที่ วัน-เวลา ให้ AI เพื่อเขียนตรงบริบท'),
+        h('label.chk', h('input', { type: 'checkbox', checked: c.remember !== false, onchange: e => { c.remember = e.target.checked; AI.saveKey(AI.key); sv(); } }), 'จำคีย์ไว้ในเครื่องนี้ (ปิดไว้ = ต้องใส่ใหม่ทุกครั้งที่เปิดเว็บ)')),
+      h('div.field', { style: { marginTop: '14px' } }, h('label', 'ธรรมเนียมการเขียนของโรงเรียน (ไม่บังคับ — AI จะยึดตามเมื่อเขียน)'),
+        h('textarea', { rows: 3, placeholder: 'เช่น ขึ้นต้นเหตุผลด้วย "ด้วย…" ลงท้ายด้วย "จึงเรียนมาเพื่อโปรดพิจารณาอนุญาต" เรียกนักเรียนว่า "นักเรียนโรงเรียน…" ไม่ใช้อักษรย่อ', value: c.styleGuide || '', oninput: e => { c.styleGuide = e.target.value; sv(); } })),
+      h('div.lbl', { style: { margin: '14px 0 4px' } }, 'ปุ่มลัดคำสั่งในผู้ช่วยเขียน (เพิ่มเองได้)'),
+      listEditor(c.presets = c.presets || [], [['label', 'ชื่อปุ่ม'], ['prompt', 'คำสั่งให้ AI']], () => ({ id: uid(), label: '', prompt: '' }), sv),
+      h('div.help.sm.mute', { style: { marginTop: '10px' } }, 'ค่าใช้จ่ายคิดตามการใช้งานจริงกับบัญชีของท่านเองที่ผู้ให้บริการ (ระบบนี้ไม่คิดเงินและมองไม่เห็นคีย์) • ถ้าเบราว์เซอร์บล็อกการเรียกตรง (ข้อผิดพลาด CORS) ให้เปลี่ยนผู้ให้บริการ หรือใช้ "เอนด์พอยต์อื่น" ชี้ไปที่พร็อกซีของโรงเรียน')
+    );
+  };
+  draw(); return box;
+};
+
+/** ทำให้พร้อมใช้ก่อนเรียก AI; ถ้ายังไม่พร้อมจะเปิดหน้าตั้งค่าให้ แล้วคืน true เมื่อพร้อม */
+AIUI.ensure = function () {
+  if (AI.ready()) return Promise.resolve(true);
+  return new Promise(res => {
+    let fin = false; const done = v => { if (!fin) { fin = true; res(v); } };
+    const why = h('div.note.warn', { style: { marginBottom: '12px' } }, ic('alert'), AI.why() || 'ตั้งค่าให้ครบเพื่อเริ่มใช้');
+    const go2 = h('button.btn.pri', { onclick: () => { if (AI.ready()) { done(true); s.close(); } else { why.lastChild.textContent = AI.why(); toast(AI.why(), 'err'); } } }, ic('sparkle'), 'ใช้งานต่อ');
+    const s = openSheet('ตั้งค่าผู้ช่วย AI', h('div', why, AIUI.cfgForm(), h('div.row.end', { style: { marginTop: '14px' } }, h('button.btn', { onclick: () => s.close() }, 'ยกเลิก'), go2)), { wide: true, onClose: () => done(AI.ready()) });
+  });
+};
+
+/* ---------- ผู้ช่วยเขียนข้อความ (ต่อช่อง) ---------- */
+AIUI.writer = async function (ctx) {
+  if (!(await AIUI.ensure())) return;
+  const { F, tpl, t, ta, V0 } = ctx, c = Store.S.ai;
+  let mode = 'draft', ctl = null, last = null;
+  const base0 = () => ta.value;
+  const modeBar = h('div.pillbar'), instr = h('textarea', { rows: 3, placeholder: '' }), baseChk = h('input', { type: 'checkbox', checked: true });
+  const res = h('div', { style: { marginTop: '14px' } }), busy = h('div.note', { style: { display: 'none', marginTop: '12px' } });
+  const drawModes = () => { modeBar.innerHTML = ''; AI.WRITE_MODES.forEach(m => modeBar.appendChild(h('button.pill' + (mode === m.id ? '.on' : ''), { type: 'button', onclick: () => { mode = m.id; drawModes(); } }, m.label))); const m = AI.WRITE_MODES.find(x => x.id === mode); instr.placeholder = m.hint; baseRow.style.display = m.id === 'draft' ? '' : 'none'; };
+  const baseRow = h('label.chk', baseChk, 'ใช้ข้อความปัจจุบันในช่องเป็นต้นแบบ/ข้อมูลอ้างอิง');
+  const run = async (presetPrompt) => {
+    if (ctl) return; const m = AI.WRITE_MODES.find(x => x.id === mode);
+    if (!presetPrompt && m.need && !instr.value.trim()) { toast('พิมพ์สิ่งที่ต้องการสื่อก่อน (เช่น เหตุผล ผลที่คาดหวัง)', 'err'); instr.focus(); return; }
+    ctl = new AbortController(); busy.style.display = ''; busy.replaceChildren(ic('sparkle'), 'AI กำลังเขียน… ', h('button.btn.sm', { type: 'button', style: { marginLeft: '8px' }, onclick: () => ctl && ctl.abort() }, 'ยกเลิก')); res.innerHTML = '';
+    try {
+      const r = await AI.write({ mode: presetPrompt ? 'formal' : mode, presetPrompt, instruction: instr.value.trim(), current: base0(), useBase: mode === 'draft' ? baseChk.checked : true, F, tpl, field: t, V0, signal: ctl.signal });
+      last = r; showResult(r, !presetPrompt && m.think);
+    } catch (err) { res.replaceChildren(aiNote(err.code === 'abort' ? '' : 'warn', err.message || String(err))); }
+    ctl = null; busy.style.display = 'none';
+  };
+  const showResult = (r, think) => {
+    const out = h('textarea', { rows: Math.min(14, Math.max(4, (t.rows || 3) + 1)), value: r.text, oninput: refresh });
+    const pv = h('div.aipv'), warn = h('div');
+    function refresh() {
+      const bad = AI.unknownVars(out.value, V0); warn.innerHTML = '';
+      if (bad.length) warn.append(h('div.note.warn', { style: { margin: '8px 0' } }, ic('alert'), 'มีตัวแปรที่ระบบไม่รู้จัก: ', bad.map(b => h('code', { style: { marginRight: '6px' } }, '{{' + b + '}}')), h('button.btn.sm', { type: 'button', style: { marginLeft: '6px' }, onclick: () => { out.value = AI.stripVars(out.value, bad); refresh(); } }, 'ลบตัวแปรเหล่านี้')));
+      if (!think) { try { pv.textContent = renderTpl(out.value, V0); } catch (e) { pv.textContent = ''; } }
+    }
+    refresh();
+    const apply = append => { const v = out.value.trim(); if (!v) return; ta.value = append && ta.value.trim() ? ta.value.replace(/\s+$/, '') + (/\n$/.test(ta.value) ? '' : '\n') + v : v; ta.dispatchEvent(new Event('input')); s.close(); toast('ใส่ข้อความแล้ว — ย้อนกลับได้ด้วยปุ่ม ↶', 'ok'); };
+    res.replaceChildren(
+      h('div.lbl', think ? 'ประเด็นที่ AI เสนอ (ยังไม่ได้แก้ช่องให้)' : 'ข้อความที่ได้ (แก้ไขได้ก่อนใช้)'), out, warn,
+      think ? null : h('div', h('div.lbl.xs', { style: { margin: '8px 0 4px' } }, 'ตัวอย่างเมื่อแทนค่าจริงจากแฟ้มแล้ว'), pv),
+      r.masked ? h('div.help.sm.mute', { style: { marginTop: '6px' } }, `ปกปิดข้อมูลส่วนบุคคล ${r.masked} รายการก่อนส่ง และใส่กลับให้แล้ว`) : null,
+      h('div.row', { style: { marginTop: '12px' } },
+        think ? h('button.btn.pri', { type: 'button', onclick: () => { instr.value = out.value; mode = 'draft'; drawModes(); res.innerHTML = ''; toast('ใส่ประเด็นเป็นคำสั่งแล้ว — แก้ไขได้ แล้วกด "ให้ AI เขียน"', 'ok'); } }, ic('sparkle'), 'เขียนตามประเด็นนี้') : h('button.btn.pri', { type: 'button', onclick: () => apply(false) }, ic('check'), 'ใช้แทนข้อความเดิม'),
+        think ? null : h('button.btn', { type: 'button', onclick: () => apply(true) }, ic('plus'), 'ต่อท้ายข้อความเดิม'),
+        h('button.btn', { type: 'button', onclick: () => run() }, ic('rot'), 'ลองใหม่')),
+      h('details', { style: { marginTop: '10px' } }, h('summary.sm.mute', 'ดูข้อความเดิมในช่อง'), h('pre.aipre', base0())));
+  };
+  const presets = (c.presets || []).filter(p => p.label && p.prompt);
+  const s = openSheet('ผู้ช่วยเขียน — ' + t.label, h('div',
+    h('div.help.sm.mute', { style: { marginBottom: '8px' } }, `${tpl.name} • ข้อความจะส่งไปยัง ${aiDest()}${c.maskNames !== false ? ' (ปกปิดชื่อบุคคลก่อนส่ง)' : ''}`),
+    modeBar, h('div.field', { style: { marginTop: '10px' } }, h('label', 'บอกสิ่งที่ต้องการ (ไม่บังคับในบางโหมด)'), instr), baseRow,
+    presets.length ? h('div', { style: { marginTop: '10px' } }, h('div.lbl.xs', { style: { marginBottom: '4px' } }, 'ปุ่มลัด (กดแล้วทำทันทีกับข้อความในช่อง)'), h('div.pillbar', presets.map(p => h('button.pill', { type: 'button', title: p.prompt, onclick: () => run(p.prompt) }, p.label)))) : null,
+    h('div.row', { style: { marginTop: '14px' } }, h('button.btn.pri', { type: 'button', onclick: () => run() }, ic('sparkle'), 'ให้ AI เขียน')), busy, res), { wide: true, onClose: () => { if (ctl) ctl.abort(); } });
+  drawModes(); setTimeout(() => instr.focus(), 80);
+};
+
+/* ---------- ผู้ช่วยดึงข้อมูล: นักเรียน / บุคลากร / ข้อมูลงาน ---------- */
+AIUI.extractDlg = function (kind, o) {
+  o = o || {}; const F = o.F, S = Store.S;
+  const T = {
+    students: ['เพิ่มรายชื่อนักเรียน', 'วางรายชื่อ หรือเลือก/ถ่ายรูปรายชื่อ (ตารางจากเอกสาร ใบประกาศผล ฯลฯ)\nตัวอย่าง: นายสมชาย ใจดี ม.5/3'],
+    staff: ['เพิ่มบุคลากร', 'วางรายชื่อ (จาก Excel/Word/แชต) หรือเลือก/ถ่ายรูปทำเนียบบุคลากร\nตัวอย่าง: นางสาวสมหญิง รักเรียน ครู กลุ่มสาระภาษาไทย 081-234-5678'],
+    event: ['อ่านข้อมูลงานจากหนังสือ/ข้อความ', 'วางข้อความจากหนังสือเชิญ ประกาศ หรือไลน์ หรือเลือก/ถ่ายรูปหนังสือ แล้วให้ AI ดึงชื่องาน สถานที่ วัน-เวลา ผู้ควบคุม และรายชื่อนักเรียน']
+  }[kind];
+  let images = [], ctl = null, applyFn = null;
+  const ta = h('textarea', { rows: 5, placeholder: T[1] }), thumbs = h('div.row', { style: { marginTop: '8px' } }), out = h('div', { style: { marginTop: '14px' } }), busy = h('div.note', { style: { display: 'none', marginTop: '12px' } });
+  const addFiles = async files => {
+    for (const f of files) {
+      try {
+        if (/^image\//.test(f.type)) { const im = await AI.fileToImage(f); images.push(im); }
+        else { const txt = await f.text(); ta.value = (ta.value.trim() ? ta.value.replace(/\s+$/, '') + '\n' : '') + txt; }
+      } catch (e) { toast(e.message || 'อ่านไฟล์ไม่ได้', 'err'); }
+    }
+    drawThumbs();
+  };
+  const drawThumbs = () => { thumbs.innerHTML = ''; images.forEach((im, i) => thumbs.append(h('div.thumb', h('img', { src: im.thumb, alt: im.name }), h('button.xbtn', { type: 'button', 'aria-label': 'เอารูปออก', onclick: () => { images.splice(i, 1); drawThumbs(); } }, ic('x'))))); };
+  const fileIn = h('input', { type: 'file', multiple: true, accept: 'image/*,.csv,.tsv,.txt,text/plain,text/csv', hidden: true, onchange: async e => { await addFiles(Array.from(e.target.files)); e.target.value = ''; } });
+  const camIn = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true, onchange: async e => { await addFiles(Array.from(e.target.files)); e.target.value = ''; } });
+  const show = r => { out.innerHTML = ''; const v = AIUI['preview_' + kind](r, o); applyFn = v.apply; out.append(v.el); setTimeout(() => out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); };
+  const runAI = async () => {
+    if (ctl) return; if (!ta.value.trim() && !images.length) { toast('วางข้อความหรือเลือกรูปก่อน', 'err'); return; }
+    if (!(await AIUI.ensure())) return;
+    ctl = new AbortController(); busy.style.display = ''; busy.replaceChildren(ic('sparkle'), 'AI กำลังอ่าน… ', h('button.btn.sm', { type: 'button', style: { marginLeft: '8px' }, onclick: () => ctl && ctl.abort() }, 'ยกเลิก')); out.innerHTML = '';
+    try { show(await AI.extract(kind, ta.value, images, ctl.signal)); }
+    catch (err) { out.replaceChildren(aiNote(err.code === 'abort' ? '' : 'warn', err.message || String(err))); }
+    ctl = null; busy.style.display = 'none';
+  };
+  const runPlain = () => {
+    if (!ta.value.trim()) { toast('วางข้อความก่อน', 'err'); return; }
+    if (kind === 'students') show({ students: Parse.students(ta.value).map(x => Object.assign({ include: true }, x)) });
+    else show({ staff: Parse.staff(ta.value) });
+  };
+  const s = openSheet(T[0], h('div',
+    h('div.note', ic('info'), `เมื่อกด "ให้ AI อ่าน" ข้อความและรูปที่ใส่ไว้จะถูกส่งไปยัง ${aiDest()} (ชื่อบุคคลต้องส่งไปด้วยเพราะต้องอ่านชื่อ — เลขบัตรประชาชนจะถูกปกปิดเสมอ) ถ้าไม่ต้องการ ใช้ "แยกอัตโนมัติ (ไม่ใช้ AI)" ได้สำหรับข้อความที่เรียงเป็นบรรทัด`),
+    h('div.field', { style: { marginTop: '10px' } }, ta),
+    h('div.row', { style: { marginTop: '8px' } }, h('button.btn.sm', { type: 'button', onclick: () => fileIn.click() }, ic('upload'), 'เลือกไฟล์ / รูป'), h('button.btn.sm', { type: 'button', onclick: () => camIn.click() }, ic('camera'), 'ถ่ายรูป'), fileIn, camIn), thumbs,
+    h('div.row', { style: { marginTop: '12px' } }, h('button.btn.pri', { type: 'button', onclick: runAI }, ic('sparkle'), 'ให้ AI อ่าน'), kind !== 'event' ? h('button.btn', { type: 'button', onclick: runPlain }, ic('list'), 'แยกอัตโนมัติ (ไม่ใช้ AI)') : null),
+    busy, out), { wide: true, onClose: () => { if (ctl) ctl.abort(); } });
+  o._close = () => s.close(); o._apply = () => applyFn && applyFn();
+  setTimeout(() => ta.focus(), 80);
+  return s;
+};
+const stuKey = s => (String(s.first || '') + ' ' + String(s.last || '')).replace(/\s+/g, ' ').trim();
+const rowInp = (obj, key, ph, cls, extra) => h('input', Object.assign({ type: 'text', class: cls || '', value: obj[key] || '', placeholder: ph || '', oninput: e => { obj[key] = e.target.value; } }, extra || {}));
+
+AIUI.preview_students = function (r, o) {
+  const F = o.F, list = r.students || [], have = new Set((F ? F.students : []).map(stuKey)), el = h('div'), box = h('div.aires');
+  list.forEach(s => { s.dup = have.has(stuKey(s)); s.include = !s.dup; });
+  const defCls = h('input', { type: 'text', placeholder: 'ห้องปริยาย เช่น ม.6/1 (เติมให้แถวที่ไม่มีห้อง)' });
+  const cnt = h('b'), upd = () => { cnt.textContent = `พบ ${list.length} คน • จะเพิ่ม ${list.filter(s => s.include).length} คน`; };
+  list.forEach(s => box.append(h('div.srow' + (s.dup ? '.off' : ''),
+    h('input', { type: 'checkbox', checked: s.include, style: { width: '24px', height: '24px' }, onchange: e => { s.include = e.target.checked; upd(); } }),
+    h('select.c-pre', { onchange: e => { s.prefix = e.target.value; } }, ['นาย', 'นางสาว', 'เด็กชาย', 'เด็กหญิง', 'นาง', ''].map(p => h('option', { value: p, selected: s.prefix === p }, p || '—'))),
+    rowInp(s, 'first', 'ชื่อ'), rowInp(s, 'last', 'นามสกุล'), rowInp(s, 'cls', 'ม.6/1'), rowInp(s, 'team', 'ทีม'), s.dup ? h('span.chip.warn', 'ซ้ำ') : h('span'))));
+  if (!list.length) box.append(aiNote('warn', 'ไม่พบรายชื่อ — ลองวางข้อความให้ชัดขึ้น หรือใช้รูปที่คมชัด'));
+  upd();
+  const apply = () => {
+    const dc = normCls(defCls.value), add = list.filter(s => s.include && (s.first || s.last)); if (!add.length) { toast('ยังไม่ได้เลือกรายชื่อ', 'err'); return; }
+    add.forEach(s => { if (!s.cls && dc) s.cls = dc; s.cls = normCls(s.cls || ''); delete s.dup; });
+    if (F) { F.students.push(...add); Store.touch(F); } o._close(); UI.render(); toast(`เพิ่มนักเรียน ${add.length} คนแล้ว — ย้อนกลับได้ด้วยปุ่ม ↶`, 'ok');
+  };
+  el.append(h('div.row.sb', cnt, h('div.help.sm.mute', 'ตรวจ/แก้ไขในตารางได้ก่อนเพิ่ม')), h('div.field', { style: { margin: '8px 0' } }, defCls), box, h('div.row.end', { style: { marginTop: '12px' } }, h('button.btn.pri', { type: 'button', onclick: apply }, ic('check'), 'เพิ่มเข้าแฟ้ม')));
+  return { el, apply };
+};
+
+AIUI.preview_staff = function (r, o) {
+  const list = r.staff || [], S = Store.S, el = h('div'), box = h('div.aires.staff');
+  list.forEach(p => { p.dup = !!Staff.find(S, p.name); p.include = true; });
+  const defRole = h('select', {}, [['teacher', 'ครู / ผู้ควบคุมนักเรียน'], ['driver', 'พนักงานขับรถ'], ['', 'ไม่กำหนดหน้าที่']].map(x => h('option', { value: x[0] }, x[1])));
+  const cnt = h('b'), upd = () => { cnt.textContent = `พบ ${list.length} คน • จะเพิ่ม/อัปเดต ${list.filter(p => p.include).length} คน`; };
+  box.append(h('div.sr.head', h('span'), h('span', 'ชื่อ-สกุล'), h('span', 'ตำแหน่ง'), h('span', 'กลุ่มสาระ/ฝ่าย'), h('span', 'โทรศัพท์'), h('span', 'สถานะ')));
+  list.forEach(p => box.append(h('div.sr' + (p.dup ? '.dup' : ''),
+    h('input', { type: 'checkbox', checked: true, style: { width: '24px', height: '24px' }, onchange: e => { p.include = e.target.checked; upd(); } }),
+    rowInp(p, 'name', 'ชื่อ-สกุล'), rowInp(p, 'position', 'ตำแหน่ง', '', { list: 'dl-pos' }), rowInp(p, 'dept', 'กลุ่มสาระ/ฝ่าย', '', { list: 'dl-dept' }), rowInp(p, 'phone', 'โทร'),
+    p.dup ? h('span.chip.warn', { title: 'มีชื่อนี้ในทะเบียนแล้ว — จะเติมเฉพาะช่องที่ยังว่าง' }, 'มีแล้ว') : (p.roles && p.roles.length ? h('span.chip', p.roles.map(x => (STAFF_ROLES.find(y => y.id === x) || {}).short).join(',')) : h('span.chip.ok', 'ใหม่')))));
+  if (!list.length) box.append(aiNote('warn', 'ไม่พบรายชื่อบุคลากร — ลองวางข้อความให้ชัดขึ้น หรือใช้รูปที่คมชัด'));
+  upd();
+  const apply = () => {
+    const add = list.filter(p => p.include && p.name.trim()); if (!add.length) { toast('ยังไม่ได้เลือกรายชื่อ', 'err'); return; }
+    const rr = Staff.addMany(S, add.map(p => ({ name: p.name.trim(), position: p.position, dept: p.dept, phone: p.phone, roles: p.roles })), defRole.value ? [defRole.value] : []);
+    Store.touch(); o._close(); if (o.onDone) o.onDone(); toast(`เพิ่ม ${rr.added} คน${rr.merged ? ` • เติมข้อมูล ${rr.merged} คน` : ''}`, 'ok');
+  };
+  el.append(h('div.row.sb', cnt, h('div.help.sm.mute', 'ผู้อำนวยการ/รองฯ/หัวหน้า ตั้งหน้าที่ได้ภายหลังในทะเบียน')), h('div.field', { style: { margin: '8px 0' } }, h('label', 'หน้าที่เริ่มต้นของคนที่เพิ่ม (ถ้า AI ไม่ระบุ)'), defRole), box, h('div.row.end', { style: { marginTop: '12px' } }, h('button.btn.pri', { type: 'button', onclick: apply }, ic('check'), 'เพิ่มเข้าทะเบียน')));
+  return { el, apply };
+};
+
+AIUI.preview_event = function (r, o) {
+  const F = o.F, S = Store.S, ev = r.event || {}, el = h('div'), keys = Object.keys(ev);
+  const rows = keys.map(k => { const f = FIELD_INDEX[k] || { label: k, type: 'text' }, old = F.d[k] || ''; return { k, f, old, val: ev[k], use: !old || old !== ev[k] }; });
+  const box = h('div.aires.ev', h('div.er.head', h('span'), h('span', 'ช่อง'), h('span', 'ค่าเดิมในแฟ้ม'), h('span', 'ค่าที่อ่านได้')));
+  rows.forEach(rw => box.append(h('div.er', h('input', { type: 'checkbox', checked: rw.use, style: { width: '24px', height: '24px' }, onchange: e => { rw.use = e.target.checked; } }), h('span.lb', rw.f.label), h('span.old', rw.old || '—'),
+    h('input', { type: rw.f.type === 'date' ? 'date' : rw.f.type === 'time' ? 'time' : 'text', value: rw.val, oninput: e => { rw.val = e.target.value; } }))));
+  if (!rows.length) box.append(aiNote('warn', 'ไม่พบข้อมูลงานในข้อความ/รูป'));
+  const tch = (r.teachers || []).map(n => { const p = Staff.find(S, n); return { name: p ? p.name : n, p, use: !(F.teachers || []).some(x => Staff.key(x.name) === Staff.key(n)) }; });
+  const stu = (r.students || []), have = new Set(F.students.map(stuKey)), newStu = stu.filter(s => !have.has(stuKey(s)));
+  const stuChk = h('input', { type: 'checkbox', checked: newStu.length > 0, disabled: !newStu.length });
+  el.append(box,
+    tch.length ? h('div.panel', { style: { marginTop: '10px' } }, h('div.lbl', 'ผู้ควบคุม/ผู้ขออนุญาตที่พบ'), tch.map(x => h('label.chk', h('input', { type: 'checkbox', checked: x.use, onchange: e => { x.use = e.target.checked; } }), x.name, x.p ? h('span.chip.ok', { style: { marginLeft: '8px' } }, 'พบในทะเบียน') : h('span.chip.warn', { style: { marginLeft: '8px' } }, 'ไม่พบในทะเบียน')))) : null,
+    stu.length ? h('div.panel', { style: { marginTop: '10px' } }, h('label.chk', stuChk, `เพิ่มรายชื่อนักเรียน ${newStu.length} คน`, stu.length - newStu.length ? h('span.chip.gray', { style: { marginLeft: '8px' } }, `ซ้ำกับในแฟ้ม ${stu.length - newStu.length} คน`) : null), h('div.help.sm.mute', { style: { marginLeft: '32px' } }, newStu.slice(0, 6).map(stuFull).join(', ') + (newStu.length > 6 ? ' …' : ''))) : null);
+  const apply = () => {
+    let n = 0; rows.filter(x => x.use).forEach(x => { F.d[x.k] = x.val; n++; });
+    tch.filter(x => x.use).forEach(x => { const t = x.p ? { name: x.p.name, position: x.p.position || 'ครู', dept: x.p.dept || '', phone: x.p.phone || '' } : { name: x.name, position: 'ครู', dept: '', phone: '' }; if (F.teachers.length === 1 && !F.teachers[0].name) F.teachers[0] = t; else F.teachers.push(t); n++; });
+    if (stuChk.checked && newStu.length) { newStu.forEach(s => { delete s.dup; }); F.students.push(...newStu); n += newStu.length; }
+    Store.touch(F); o._close(); UI.render(); toast(`ใส่ข้อมูลลงแฟ้มแล้ว (${n} รายการ) — ย้อนกลับได้ด้วยปุ่ม ↶`, 'ok');
+  };
+  el.append(h('div.row.end', { style: { marginTop: '12px' } }, h('button.btn.pri', { type: 'button', onclick: apply }, ic('check'), 'ใส่ข้อมูลลงแฟ้ม')));
+  return { el, apply };
+};
+
+/* ---------- ทะเบียนบุคลากร (หลังบ้าน) ---------- */
+AIUI.staffPanel = function () {
+  const S = Store.S, box = h('div'); let q = '', rf = '', focusId = null;
+  const sv = () => { Staff.derive(S); Store.touch(); };
+  const dlPos = h('datalist#dl-pos'), dlDept = h('datalist#dl-dept');
+  const drawLists = () => {
+    dlPos.innerHTML = ''; (S.positions || []).forEach(x => dlPos.appendChild(h('option', { value: x })));
+    const ds = new Set(['กลุ่มสาระการเรียนรู้ภาษาไทย', 'กลุ่มสาระการเรียนรู้คณิตศาสตร์', 'กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี', 'กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม', 'กลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา', 'กลุ่มสาระการเรียนรู้ศิลปะ', 'กลุ่มสาระการเรียนรู้การงานอาชีพ', 'กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ', 'กลุ่มบริหารวิชาการ', 'กลุ่มบริหารทั่วไป', 'กลุ่มบริหารงบประมาณ', 'กลุ่มบริหารงานบุคคล']);
+    S.staff.forEach(p => { if (p.dept) ds.add(p.dept); }); dlDept.innerHTML = ''; ds.forEach(x => dlDept.appendChild(h('option', { value: x })));
+  };
+  const posSheet = () => {
+    const ta = h('textarea', { rows: 12, value: (S.positions || []).join('\n') });
+    const s = openSheet('จัดการรายการตำแหน่ง', h('div', h('div.help.sm.mute', { style: { marginBottom: '8px' } }, 'หนึ่งบรรทัดต่อหนึ่งตำแหน่ง — รายการนี้ใช้เป็นตัวเลือกในช่อง "ตำแหน่ง" (พิมพ์ตำแหน่งอื่นนอกรายการก็ได้เสมอ)'), ta,
+      h('div.row.sb', { style: { marginTop: '12px' } }, h('button.btn.ghost', { type: 'button', onclick: () => { ta.value = DEFAULT_POSITIONS.join('\n'); } }, 'คืนค่าเริ่มต้น'), h('div.row', h('button.btn', { type: 'button', onclick: () => s.close() }, 'ยกเลิก'), h('button.btn.pri', { type: 'button', onclick: () => { S.positions = Array.from(new Set(ta.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean))); Store.touch(); s.close(); draw(); } }, 'บันทึก')))));
+  };
+  const draw = () => {
+    box.innerHTML = ''; drawLists();
+    const sing = STAFF_ROLES.filter(r => r.single);
+    box.append(h('div.lbl', 'ผู้ลงนามประจำ (เลือกจากทะเบียนด้านล่าง)'),
+      h('div.grid.g2', { style: { marginTop: '6px' } }, sing.map(r => {
+        const cur = S.staff.find(p => p.roles.includes(r.id));
+        return h('div.field', h('label', r.label), h('select', { onchange: e => { const p = S.staff.find(x => x.id === e.target.value); if (!p) S.staff.forEach(x => { x.roles = x.roles.filter(y => y !== r.id); }); else Staff.giveRole(S, p, r.id); sv(); draw(); } },
+          h('option', { value: '' }, '— ยังไม่กำหนด —'), S.staff.map(p => h('option', { value: p.id, selected: !!cur && cur.id === p.id }, (p.name || '(ยังไม่มีชื่อ)') + (p.position ? ' — ' + p.position : '')))));
+      })),
+      h('div.help.sm.mute', { style: { margin: '6px 0 14px' } }, 'กรณีรักษาราชการแทนผู้อำนวยการ: เลือกคนนั้นในช่อง "ผู้อำนวยการ" แล้วพิมพ์ตำแหน่งในแถวของเขาว่า "รักษาราชการแทนผู้อำนวยการโรงเรียน" — ระบบจะใช้ตำแหน่งนี้ใต้ลายเซ็นทุกฉบับ'));
+    const bar = h('div.row.sb', { style: { margin: '6px 0 10px' } },
+      h('input', { type: 'search', placeholder: 'ค้นหาชื่อ/ตำแหน่ง/กลุ่มสาระ', value: q, style: { maxWidth: '300px' }, oninput: e => { q = e.target.value; drawRows(); } }),
+      h('div.row',
+        h('button.btn.sm.pri', { type: 'button', onclick: () => { const p = { id: uid(), name: '', position: 'ครู', dept: '', phone: '', roles: ['teacher'] }; S.staff.push(p); sv(); q = ''; rf = ''; focusId = p.id; draw(); } }, ic('plus'), 'เพิ่มบุคลากร'),
+        h('button.btn.sm', { type: 'button', onclick: () => AIUI.extractDlg('staff', { onDone: draw }) }, ic('sparkle'), 'นำเข้าหลายคน (วาง/ไฟล์/รูป)'),
+        h('button.btn.sm', { type: 'button', onclick: () => saveFile(new Blob([Staff.csv(S)], { type: 'text/csv;charset=utf-8' }), `บุคลากร_${isoToday()}.csv`) }, ic('download'), 'ส่งออก CSV'),
+        h('button.btn.sm', { type: 'button', onclick: posSheet }, ic('tag'), 'จัดการตำแหน่ง')));
+    const pills = h('div.pillbar', { style: { marginBottom: '10px' } }, [['', 'ทั้งหมด']].concat(STAFF_ROLES.map(r => [r.id, r.short])).map(([k, l]) => h('button.pill' + (rf === k ? '.on' : ''), { type: 'button', onclick: () => { rf = k; draw(); } }, l)));
+    const cnt = h('div.help.sm.mute', { style: { marginBottom: '8px' } }), rows = h('div.stafflist');
+    box.append(bar, pills, cnt, rows, dlPos, dlDept);
+    function drawRows() {
+      rows.innerHTML = ''; const k = q.trim().toLowerCase();
+      const list = S.staff.filter(p => (!rf || p.roles.includes(rf)) && (!k || [p.name, p.position, p.dept, p.phone].join(' ').toLowerCase().includes(k)));
+      cnt.textContent = `บุคลากร ${S.staff.length} คน` + (list.length !== S.staff.length ? ` • แสดง ${list.length}` : '');
+      if (!list.length) rows.append(h('div.empty', h('div.ico', ic('users')), h('p', h('b', S.staff.length ? 'ไม่พบรายการที่ค้นหา' : 'ยังไม่มีบุคลากรในทะเบียน')), h('p.sm', 'กด "เพิ่มบุคลากร" หรือ "นำเข้าหลายคน" (วางรายชื่อจาก Excel ได้เลย)')));
+      list.forEach(p => {
+        const inp = (key, ph, extra) => h('input', Object.assign({ type: 'text', value: p[key] || '', placeholder: ph, 'data-sid': p.id, oninput: e => { p[key] = e.target.value; sv(); } }, extra || {}));
+        rows.append(h('div.staffrow',
+          h('div.sg', inp('name', 'คำนำหน้า + ชื่อ นามสกุล', { class: 'sn' }), inp('position', 'ตำแหน่ง', { list: 'dl-pos' }), inp('dept', 'กลุ่มสาระ/ฝ่าย', { list: 'dl-dept' }), inp('phone', 'โทรศัพท์', { type: 'tel' })),
+          h('div.sroles', STAFF_ROLES.map(r => h('button.rolechip' + (p.roles.includes(r.id) ? '.on' : ''), { type: 'button', title: r.label, 'aria-pressed': p.roles.includes(r.id), onclick: () => { if (p.roles.includes(r.id)) p.roles = p.roles.filter(x => x !== r.id); else Staff.giveRole(S, p, r.id); sv(); draw(); } }, r.short))),
+          h('button.xbtn', { type: 'button', title: 'ลบบุคลากร', 'aria-label': 'ลบ', onclick: async () => { if (p.roles.length && !(await confirmDlg(`ลบ "${p.name || 'รายการนี้'}" ออกจากทะเบียน?\nหน้าที่ที่กำหนดไว้จะว่างลง`, 'ลบ', true))) return; S.staff.splice(S.staff.indexOf(p), 1); sv(); draw(); } }, ic('trash'))));
+      });
+    }
+    drawRows();
+    if (focusId) { const id = focusId; focusId = null; setTimeout(() => { const el = box.querySelector(`input.sn[data-sid="${id}"]`); if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } }, 60); }
+  };
+  draw(); return box;
+};
+
+/* ---------- ตรวจความพร้อมก่อนส่งออก ---------- */
+AIUI.checksCard = function (F) {
+  const list = Checks.run(F);
+  if (!list.length) return h('div.note.ok', { style: { marginTop: '10px' } }, ic('check'), 'ตรวจแล้ว ข้อมูลครบ พร้อมส่งออก');
+  const bad = list.filter(x => x.level === 'bad').length, warn = list.length - bad;
+  return h('div.card.checks', { style: { marginTop: '10px' } },
+    h('div.row.sb', h('b', 'ตรวจความพร้อมก่อนส่งออก'), h('div.row', bad ? h('span.chip.bad', `ต้องแก้ ${bad}`) : null, warn ? h('span.chip.warn', `ควรตรวจ ${warn}`) : null)),
+    h('div', { style: { marginTop: '6px' } }, list.sort((a, b) => (a.level === 'bad' ? 0 : 1) - (b.level === 'bad' ? 0 : 1)).map(i => h('a.chkitem.' + i.level, { href: i.tab === 'settings' ? '#/settings' : `#/f/${F.id}/${i.tab}` }, ic(i.level === 'bad' ? 'alert' : 'info'), h('span', i.text), ic('down')))));
 };
 
 /* ---- 65-scan-ui ---- */
@@ -3238,6 +4057,7 @@ UI.scanTab = function (F) {
 (async function boot() {
   try {
     await Store.init();
+    await AI.loadKey();
     await loadImages({ garuda: GARUDA_URL });
     UI.init();
     ensureFonts().catch(() => { });

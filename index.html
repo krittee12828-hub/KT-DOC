@@ -494,6 +494,27 @@ svg.flip{transform:scaleX(-1)}
 .rolerow .hint{font-size:13px;color:var(--mute);margin-top:6px;word-break:break-word}
 .posrow{display:flex;gap:8px;align-items:center}
 .posrow input{flex:1;min-width:0;min-height:42px}
+.sigrows{display:flex;flex-direction:column;gap:6px;margin:8px 0 2px}
+.sigrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 10px;border:1px dashed var(--edge2);border-radius:var(--r-sm);background:rgba(255,255,255,.6)}
+.sigrow .sigl{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:14px}
+.sigrow .sigl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.panels>.sigrows{margin:0 0 10px}
+.sigwrap{position:relative;border:1px dashed var(--edge2);border-radius:var(--r-sm);background:#fff linear-gradient(transparent 72%,#c9d1e6 72%,#c9d1e6 calc(72% + 1px),transparent calc(72% + 1px));overflow:hidden}
+.sigpad{display:block;width:100%;height:auto;aspect-ratio:720/260;touch-action:none;cursor:crosshair}
+.sighint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;pointer-events:none}
+.sigcur{margin:0 0 8px}.sigcur img{display:block;max-height:64px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px}
+.pin{letter-spacing:.35em;text-align:center;font-size:22px;font-weight:700;min-height:48px}
+.pin::placeholder{letter-spacing:normal;font-size:15px;font-weight:400}
+.sigmsg{min-height:20px;font-size:14px;margin-top:6px}.sigmsg.bad{color:var(--danger,#b3261e);font-weight:600}
+.sigmsg.shake{animation:sigshake .4s}@keyframes sigshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.sigmsg.shake{animation:none}}
+.sigsum{padding:8px 12px;border-left:4px solid var(--navy,#1b2a5c);background:rgba(27,42,92,.05);border-radius:6px}
+.signers{display:flex;flex-direction:column;gap:6px;margin:4px 0}
+.signer{display:flex;gap:10px;align-items:center;border:1px solid var(--edge2);border-radius:var(--r-sm);padding:8px 10px;cursor:pointer;background:#fff}
+.signer.on{border-color:var(--blue,#2342c4);box-shadow:0 0 0 2px rgba(35,66,196,.15)}
+.signer .sn{flex:1;font-weight:600}
+.sigprev{margin-top:10px;text-align:center}.sigprev img{display:block;margin:0 auto -6px;max-height:54px;max-width:60%}
+.sigprevline{border-bottom:1.5px dotted #667;width:60%;margin:0 auto 2px}
 </style>
 </head>
 <body>
@@ -1628,6 +1649,27 @@ function opinionCell(title, name, role, nLines, o) {
   if (o.date) cell.push(P([R(dots(8) + '/' + dots(10) + '/' + dots(8))], { align: 'center', sz: o.sz || 16 }));
   return cell;
 }
+/**
+ * บรรทัดลงชื่อที่ลงชื่อด้วยรหัสได้ (ดู 56-sign.js)
+ * ยังไม่ลงชื่อ → เหมือนเดิมทุกประการ (ลงชื่อ.......  ชื่อในวงเล็บ) / ลงชื่อแล้วและเนื้อหาไม่เปลี่ยน → วางภาพลายเซ็นทับเส้นประ ใช้ชื่อผู้ลงชื่อ
+ * o: { name, label, indL, spB, dots, sz?, W? }
+ */
+function signLine(c, slot, o) {
+  const sig = c.sig ? c.sig(slot) : null, nd = o.dots || 26;
+  const so = x => { if (o.sz) x.sz = o.sz; return x; };
+  const headO = so({ align: 'center', indL: o.indL, spB: o.spB, keepNext: true }), nameO = so({ align: 'center', indL: o.indL, keepNext: true });
+  if (!sig) return [P([R('ลงชื่อ'), R(dots(nd)), R(' ' + o.label)], headO), P(['(' + (o.name || dots(nd)) + ')'], nameO)];
+  const sz = o.sz || 16, W = o.W || (A4.w - PAGE_MEMO.ml - PAGE_MEMO.mr);
+  const wL = measure('ลงชื่อ', false, false) * sz, wD = measure(dots(nd), false, false) * sz, wT = measure(' ' + o.label, false, false) * sz;
+  const lineH = measurePara(P([R('ลงชื่อ')], { sz }), 1000).lines[0].h, ratio = (sig.w || 3) / (sig.h || 1);
+  let w = Math.min(wD * 1.05, mm(15) * ratio), h = w / ratio;
+  const dx = o.indL + ((W - o.indL) - (wL + wD + wT)) / 2 + wL + (wD - w) / 2, dy = -h - lineH * 0.2 + mm(0.8);
+  headO.spB = o.spB + mm(5);                          // เผื่อที่ให้ลายเซ็นเหนือเส้นประ
+  nameO.anchorImg = { src: sig.src, w, h, dx, dy };
+  const out = [P([R('ลงชื่อ'), R(dots(nd)), R(' ' + o.label)], headO), P(['(' + (sig.name || o.name || dots(nd)) + ')'], nameO)];
+  if (!(c.S && c.S.prefs && c.S.prefs.sigStamp === false)) out.push(P([R(Sig.stamp(sig))], Object.assign({ align: 'center', indL: o.indL, keepNext: true, sz: 11 })));
+  return out;
+}
 function twoCols(W, left, right, o) {
   o = o || {};
   return { t: 'tbl', cols: [W / 2, W / 2], border: o.border || 'none', rows: [{ cells: [{ b: left }, { b: right }] }], spA: o.spA, padL: mm(1.5), padR: mm(1.5) };
@@ -1836,6 +1878,7 @@ defTemplate({
   desc: 'แจ้งหัวหน้าระดับ/ครูที่ปรึกษา/ครูผู้สอน พร้อมรายชื่อ — แยกฉบับตามระดับชั้นได้',
   uses: ['eventName', 'roundName', 'practiceDate', 'dateStart', 'dateEnd', 'docDate', 'memoNo'],
   defaultSplit: 'none',
+  sigSlots: [{ id: 'ctrl', label: 'ครูผู้ควบคุม' }],
   texts: [
     { key: 'subject', label: 'เรื่อง', def: 'ขออนุญาตให้นักเรียนเข้าร่วมกิจกรรมและขอเวลาเรียนให้กับนักเรียน', rows: 2 },
     { key: 'to', label: 'เรียน', def: 'หัวหน้าระดับชั้นมัธยมศึกษาปีที่ {{ระดับชั้น}} ครูที่ปรึกษาและครูผู้สอนมัธยมศึกษาปีที่ {{ห้องเรียนนักเรียน}}', rows: 2 },
@@ -1851,8 +1894,7 @@ defTemplate({
     b.push(bodyP(c.text('body2'), { spB: 4 }));
     sts.forEach((s, i) => b.push(P([R(`${i + 1}. `), R(stuFull(s)), TAB, R(s.cls || '')], { indL: mm(32), tabs: [mm(32 + 80)], first: -mm(7), spB: i ? 0 : 3 })));
     b.push(bodyP(c.text('closing'), { spB: mm(4), keepNext: true }));
-    b.push(P([R('ลงชื่อ'), R(dots(26)), R(' ครูผู้ควบคุม')], { align: 'center', indL: mm(60), spB: mm(7), keepNext: true }));
-    b.push(P(['(' + (V.ผู้ขอ || dots(26)) + ')'], { align: 'center', indL: mm(60), keepNext: true }));
+    b.push(...signLine(c, 'ctrl', { name: V.ผู้ขอ, label: 'ครูผู้ควบคุม', indL: mm(60), spB: mm(7), dots: 26 }));
     b.push(P([R('ลงชื่อ'), R(dots(26))], { align: 'center', indL: mm(60), spB: mm(7), keepNext: true }));
     b.push(P(['(' + (V.รองวิชาการ || dots(26)) + ')'], { align: 'center', indL: mm(60), keepNext: true }));
     b.push(P(['รองผู้อำนวยการกลุ่มบริหารวิชาการ'], { align: 'center', indL: mm(60) }));
@@ -2047,7 +2089,8 @@ function splitGroups(list, mode) {
   return [{ label: '', sts: list }];
 }
 /** คืน {outputs:[{label, blocks, page}], skipped:'เหตุผล'|null} */
-function buildDocOutputs(S, F, doc) {
+function buildDocOutputs(S, F, doc, opts) {
+  opts = opts || {};
   const tpl = TEMPLATES[doc.tpl]; if (!tpl) return { outputs: [], skipped: 'ไม่พบแม่แบบ' };
   const d = Object.assign({}, F.d, doc.ov || {});
   const all = activeStudents(F, doc);
@@ -2062,13 +2105,14 @@ function buildDocOutputs(S, F, doc) {
   const outputs = groups.map(g => {
     const F0 = F; F = g.teacher ? Object.assign({}, F0, { teachers: [g.teacher] }) : F0;
     const V = makeVars(S, F, d, g.sts, g.cur || null);
+    if (opts.fp) { V.เลขที่บันทึก = ''; V.วันที่เอกสาร = ''; }       // ลายนิ้วมือเนื้อหา: ไม่นับเลขที่/วันที่ที่ธุรการใส่ทีหลัง
     const text = key => {
       const def = (tpl.texts.find(t => t.key === key) || {}).def || '';
       const src = doc.text && doc.text[key] != null ? doc.text[key] : def;
       return renderTpl(src, V);
     };
-    let blocks = tpl.build({ V, d, S, F, doc, text, sts: g.sts, cur: g.cur || null, group: g });
-    if (S.prefs && S.prefs.thaiDigits) blocks = toThaiBlocks(blocks);
+    let blocks = tpl.build({ V, d, S, F, doc, text, sts: g.sts, cur: g.cur || null, group: g, sig: slot => opts.fp ? null : Sig.forBuild(S, F0, doc, slot) });
+    if (!opts.fp && S.prefs && S.prefs.thaiDigits) blocks = toThaiBlocks(blocks);
     F = F0;
     return { label: g.label, blocks, page: Object.assign({}, tpl.page || {}), tIdx: g.tIdx };
   });
@@ -2091,7 +2135,7 @@ const DEFAULT_SETTINGS = () => ({
   vehicles: [{ plate: 'กก 1234', kind: '(รถตู้)' }, { plate: 'ขข 5678', kind: '(ปิคอัพ)' }],
   drivers: [{ name: 'นายพนักงาน ขับรถ' }],
   jobTypes: clone(DEFAULT_JOBTYPES),
-  prefs: { thaiDigits: false, dpi: 200, quality: 0.86, share: false },
+  prefs: { thaiDigits: false, dpi: 200, quality: 0.86, share: false, sigStamp: true },
   ai: DEFAULT_AI(), positions: DEFAULT_POSITIONS.slice(), customRoles: [], roleEdits: {}
 });
 
@@ -2217,6 +2261,8 @@ const Store = {
   async getScan(id) { return DB.get('scans', id); },
   async delScan(id) { await DB.del('scans', id); },
   /* ----- สำรอง/นำเข้า ----- */
+  /** ค่าตั้งค่าสำหรับแชร์แฟ้มเดียว: ตัดลายเซ็น/รหัสของบุคลากรออก */
+  shareSettings() { const S = JSON.parse(JSON.stringify(Store.S)); (S.staff || []).forEach(p => { delete p.sig; }); return S; },
   async exportBackup(withScans) {
     const out = { app: 'docsys-admin', version: 1, exported: new Date().toISOString(), settings: Store.state.settings, folders: Store.state.folders, scans: {} };
     if (withScans) {
@@ -2794,6 +2840,7 @@ const Checks = {
         if (bad.length) add('warn', `${nm}: สอนแทนมี ${bad.length} รายการที่ต้องตรวจ — ${bad[0]}`, 'subs');
       });
     }
+    F.docs.forEach(x => { const tp = TEMPLATES[x.tpl]; if (x.on && x.sigs && tp) Sig.slots(tp).forEach(sl => { if (Sig.state(S, F, x, sl.id).st === 'stale') add('warn', `"${x.title}": เนื้อหาเปลี่ยนหลังครูลงชื่อ — ลายเซ็นจะไม่ถูกพิมพ์จนกว่าจะลงชื่อใหม่`, 'docs'); }); });
     if (!d.eventName) add('bad', 'ยังไม่ได้ใส่ชื่อกิจกรรม', 'info');
     if (!d.placeName && !d.placeFull) add('warn', 'ยังไม่ได้ใส่สถานที่', 'info');
     if (!d.dateStart) add('bad', 'ยังไม่ได้ระบุวันที่เริ่ม', 'info');
@@ -2805,6 +2852,136 @@ const Checks = {
     ['director:ผู้อำนวยการ', 'deputyAcademic:รองผู้อำนวยการกลุ่มบริหารวิชาการ', 'deputyGeneral:รองผู้อำนวยการกลุ่มอำนวยการ'].forEach(x => { const [k, lab] = x.split(':'); const n = (sg[k] && sg[k].name) || ''; if (!n) add('warn', `ยังไม่ได้กำหนด${lab}ในหน้าตั้งค่า › บุคลากร`, 'settings'); else if (/ตัวอย่าง/.test(n)) add('warn', `${lab}ยังเป็นชื่อตัวอย่าง (“${n}”) — แก้ที่ตั้งค่า › บุคลากร`, 'settings'); });
     if (/ตัวอย่าง/.test((S.school && S.school.name) || '')) add('warn', 'ชื่อโรงเรียนยังเป็นค่าตัวอย่าง — แก้ที่ตั้งค่า › โรงเรียน', 'settings');
     return out;
+  }
+};
+
+/* ---- 56-sign ---- */
+'use strict';
+/* ===========================================================
+   56-sign.js — ลายเซ็นครูแบบ "ลงชื่อด้วยรหัส"
+   - ครูตั้งภาพลายเซ็น + รหัส (PIN) ไว้ในทะเบียนบุคลากร (S.staff[i].sig)
+   - ในเอกสารที่มีช่องลงชื่อ (tpl.sigSlots) ครูกดลงชื่อและใส่รหัส → เก็บสำเนาลายเซ็น/ชื่อ/เวลาไว้ที่ doc.sigs[slot]
+   - ลายเซ็นผูกกับ "ลายนิ้วมือเนื้อหา" (fp) ของเอกสารตอนลงชื่อ ถ้าเนื้อหาเปลี่ยนภายหลังลายเซ็นจะไม่ถูกพิมพ์จนกว่าจะลงชื่อใหม่
+   - รหัสเก็บเป็นค่าแฮชพร้อม salt (ไม่เก็บรหัสจริง) — เป็นการป้องกันระดับใช้งานในเครื่องเดียว ไม่ใช่ลายมือชื่ออิเล็กทรอนิกส์ที่เชื่อถือได้ตามกฎหมาย
+   =========================================================== */
+
+const SIG_MAX_FAILS = 5, SIG_LOCK_MS = 60 * 1000;
+const _hex = u8 => Array.from(u8, b => b.toString(16).padStart(2, '0')).join('');
+const _unhex = s => new Uint8Array((String(s).match(/../g) || []).map(x => parseInt(x, 16)));
+
+/** SHA-256 แบบ JS (สำรองไว้เมื่อเบราว์เซอร์ไม่มี crypto.subtle เช่น เปิดผ่าน http) */
+const _K256 = (() => { const k = [], isP = n => { for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }; for (let n = 2; k.length < 64; n++) if (isP(n)) k.push(Math.floor((Math.cbrt(n) % 1) * 4294967296) >>> 0); return k; })();
+const _H256 = (() => { const H = []; for (let n = 2; H.length < 8; n++) { let p = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { p = false; break; } if (p) H.push(Math.floor((Math.sqrt(n) % 1) * 4294967296) >>> 0); } return H; })();
+function _sha256(data) {
+  const H = _H256.slice();
+  const l = data.length, nb = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(nb); m.set(data); m[l] = 0x80;
+  const dv = new DataView(m.buffer); dv.setUint32(nb - 4, (l * 8) >>> 0); dv.setUint32(nb - 8, Math.floor(l / 0x20000000));
+  const w = new Uint32Array(64), rr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < nb; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) { const a = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3), b = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10); w[i] = (w[i - 16] + a + w[i - 7] + b) | 0; }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & f) ^ (~e & g)) + _K256[i] + w[i]) | 0, t2 = ((rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  const out = new Uint8Array(32), ov = new DataView(out.buffer); H.forEach((x, i) => ov.setUint32(i * 4, x >>> 0)); return out;
+}
+const _enc = s => new TextEncoder().encode(s);
+
+const PinHash = {
+  rnd(n) { const a = new Uint8Array(n); if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(a); else for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256); return a; },
+  async derive(pin, salt, alg, it) {
+    if (alg === 'pbkdf2') {
+      if (!(typeof crypto !== 'undefined' && crypto.subtle)) throw new Error('เบราว์เซอร์นี้ตรวจรหัสแบบ PBKDF2 ไม่ได้ — เปิดแอปผ่านลิงก์ https');
+      const k = await crypto.subtle.importKey('raw', _enc(pin), 'PBKDF2', false, ['deriveBits']);
+      return _hex(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: it }, k, 256)));
+    }
+    const base = new Uint8Array([...salt, ..._enc(pin)]); let h = _sha256(base);
+    for (let i = 0; i < it; i++) h = _sha256(new Uint8Array([...h, ...base]));
+    return _hex(h);
+  },
+  async make(pin) {
+    const subtle = typeof crypto !== 'undefined' && !!crypto.subtle, alg = subtle ? 'pbkdf2' : 'sha256x', it = subtle ? 120000 : 3000, salt = PinHash.rnd(16);
+    return { alg, it, salt: _hex(salt), h: await PinHash.derive(pin, salt, alg, it) };
+  },
+  async check(pin, rec) { if (!rec || !rec.h) return false; return (await PinHash.derive(pin, _unhex(rec.salt), rec.alg, rec.it)) === rec.h; },
+  /** คืนข้อความเตือนเมื่อรหัสไม่ผ่านเกณฑ์ ('' = ใช้ได้) */
+  weak(pin) {
+    pin = String(pin || '');
+    if (!/^\d{4,8}$/.test(pin)) return 'รหัสต้องเป็นตัวเลข 4–8 หลัก';
+    if (/^(\d)\1+$/.test(pin)) return 'รหัสเดาง่ายเกินไป (เลขซ้ำกันทุกหลัก)';
+    const d = pin.split('').map(Number); let up = true, dn = true; for (let i = 1; i < d.length; i++) { if (d[i] !== d[i - 1] + 1) up = false; if (d[i] !== d[i - 1] - 1) dn = false; }
+    if (up || dn) return 'รหัสเดาง่ายเกินไป (เลขเรียงกัน)';
+    return '';
+  }
+};
+
+/** แฮชเนื้อหา 64 บิต (FNV-1a สองชุด) — ใช้ตรวจว่าเนื้อหาเปลี่ยนหลังลงชื่อหรือไม่ */
+function _fp(str) {
+  let a = 0x811c9dc5, b = 0x01000193 ^ 0xdeadbeef;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a ^= c; a = Math.imul(a, 16777619); b ^= c; b = Math.imul(b, 0x85ebca6b) ^ (b >>> 13); }
+  return (a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0') + '-' + str.length;
+}
+
+/** ทะเบียนภาพลายเซ็นที่ใช้ในเอกสาร (ชื่อ → data URL) เพื่อให้ตัวแสดงผลและตัวเขียน Word หาภาพเจอ */
+const SigImg = {
+  map: {},
+  reg(url) { const n = 'sg' + _fp(url).slice(0, 12).replace('-', ''); SigImg.map[n] = url; return n; },
+  ready() { return loadImages(SigImg.map); },
+  docxImages() { const o = {}; Object.keys(SigImg.map).forEach(n => { try { o[n] = b64ToU8(SigImg.map[n].split(',')[1]); } catch (e) { } }); return o; }
+};
+
+const Sig = {
+  slots(tpl) { return (tpl && tpl.sigSlots) || []; },
+  rec(doc, slot) { return (doc && doc.sigs && doc.sigs[slot]) || null; },
+  /** ลายนิ้วมือของเนื้อหาเอกสาร (ไม่รวมลายเซ็น เลขที่บันทึก วันที่เอกสาร) */
+  fp(S, F, doc) {
+    const r = buildDocOutputs(S, F, doc, { fp: true });
+    return r.skipped ? 'skip:' + r.skipped : _fp(JSON.stringify(r.outputs.map(o => o.blocks)));
+  },
+  state(S, F, doc, slot) {
+    const rec = Sig.rec(doc, slot); if (!rec) return { st: 'none', rec: null };
+    return { st: rec.fp === Sig.fp(S, F, doc) ? 'ok' : 'stale', rec };
+  },
+  /** ใช้ตอนสร้างเอกสาร: คืนลายเซ็นที่ยังตรงกับเนื้อหา หรือ null */
+  forBuild(S, F, doc, slot) {
+    const rec = Sig.rec(doc, slot); if (!rec || !rec.img || rec.fp !== Sig.fp(S, F, doc)) return null;
+    return { name: rec.name, pos: rec.pos, at: rec.at, src: SigImg.reg(rec.img), w: rec.w, h: rec.h };
+  },
+  /** ครูในแฟ้มที่ลงชื่อได้ (จับคู่กับทะเบียนบุคลากรด้วยชื่อ) */
+  candidates(S, F) {
+    return (F.teachers || []).filter(t => t && t.name).map(t => ({ t, p: Staff.find(S, t.name) }));
+  },
+  ready(p) { return !!(p && p.sig && p.sig.img && p.sig.pin); },
+  lockLeft(p) { return p && p.sig && p.sig.lock && p.sig.lock > Date.now() ? Math.ceil((p.sig.lock - Date.now()) / 1000) : 0; },
+  /** ตรวจรหัส พร้อมนับครั้งที่ผิด/ล็อกชั่วคราว */
+  async verify(p, pin) {
+    if (!Sig.ready(p)) return { ok: false, err: 'noset' };
+    const w = Sig.lockLeft(p); if (w) return { ok: false, err: 'locked', wait: w };
+    let ok = false;
+    try { ok = await PinHash.check(String(pin || ''), p.sig.pin); } catch (e) { return { ok: false, err: 'fail', msg: e.message }; }
+    if (ok) { if (p.sig.fails || p.sig.lock) { p.sig.fails = 0; p.sig.lock = 0; Store.touch(); } return { ok: true }; }
+    p.sig.fails = (p.sig.fails || 0) + 1;
+    let res = { ok: false, err: 'wrong', left: Math.max(0, SIG_MAX_FAILS - p.sig.fails) };
+    if (p.sig.fails >= SIG_MAX_FAILS) { p.sig.fails = 0; p.sig.lock = Date.now() + SIG_LOCK_MS; res = { ok: false, err: 'locked', wait: Math.round(SIG_LOCK_MS / 1000) }; }
+    Store.touch(); return res;
+  },
+  /** ลงชื่อ: ตรวจรหัสแล้วบันทึกสำเนาลายเซ็นลงเอกสาร (ผู้เรียกต้อง commit เอง) */
+  async sign(S, F, doc, slot, p, pin) {
+    const v = await Sig.verify(p, pin); if (!v.ok) return v;
+    doc.sigs = doc.sigs || {};
+    doc.sigs[slot] = { tid: p.id, name: nbName(p.name), pos: p.position || '', img: p.sig.img, w: p.sig.w, h: p.sig.h, at: Date.now(), fp: Sig.fp(S, F, doc) };
+    return { ok: true };
+  },
+  clear(doc, slot) { if (doc.sigs) { delete doc.sigs[slot]; if (!Object.keys(doc.sigs).length) delete doc.sigs; } },
+  /** ล้างลายเซ็น+รหัสของบุคลากร (ลืมรหัส) — ลายเซ็นที่ลงไปแล้วในเอกสารยังคงอยู่ */
+  reset(p) { delete p.sig; },
+  stamp(rec) {
+    const d = new Date(rec.at), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    return `ลงชื่อด้วยรหัส เมื่อ ${dateTH(iso)} เวลา ${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')} น.`;
   }
 };
 
@@ -3247,7 +3424,9 @@ const fieldsGrid = (list, mk) => h('div.grid.g2', list.map(f => { const el = mk(
 /* ---------- ฟอนต์/พรีวิว ---------- */
 async function buildOutputsSafe(doc) {
   await ensureFonts();
-  return buildDocOutputs(Store.S, curFolder(), doc);
+  const res = buildDocOutputs(Store.S, curFolder(), doc);
+  await SigImg.ready();
+  return res;
 }
 function makePreview(getDoc, opts) {
   opts = opts || {};
@@ -3282,7 +3461,7 @@ function makePreview(getDoc, opts) {
 /* ---------- ส่งออก ---------- */
 const Exporter = {
   async pdfPages(outputs, onProg) {
-    await ensureFonts();
+    await ensureFonts(); await SigImg.ready();
     const S = Store.S, dpi = S.prefs.dpi || 200, q = S.prefs.quality || 0.86, pages = [];
     for (let i = 0; i < outputs.length; i++) {
       const lay = layoutFit(outputs[i].blocks, outputs[i].page, true);
@@ -3298,7 +3477,7 @@ const Exporter = {
     await ensureFonts();
     outs.forEach(o => { if (!o.fit) { const pg = Object.assign({}, o.page || {}); pg.mb = (pg.mb != null ? pg.mb : mm(15)) + 16; const l = layoutFit(o.blocks, pg, true); o.fit = l.fit; } });
   },
-  async docxBytes(outs, title) { await Exporter.fit(outs); return buildDocx(outs, { title, author: Store.S.school.name, images: { garuda: b64ToU8(GARUDA_PNG_B64) } }); },
+  async docxBytes(outs, title) { await Exporter.fit(outs); return buildDocx(outs, { title, author: Store.S.school.name, images: Object.assign({ garuda: b64ToU8(GARUDA_PNG_B64) }, SigImg.docxImages()) }); },
   async docx(outputs, title) { return new Blob([await Exporter.docxBytes(outputs, title)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }); },
   pdf(pages, title) { return new Blob([buildPdf(pages, { title, author: Store.S.school.name })], { type: 'application/pdf' }); },
   /** รวบรวมเอกสารที่จะออก */
@@ -3641,6 +3820,7 @@ function tabDocs(F) {
           h('button.stamp.' + stKey + (thunk ? '.thunk' : ''), { title: 'แตะเพื่อเปลี่ยนสถานะ', onclick: () => { doc.status = STATUS_ORDER[(STATUS_ORDER.indexOf(stKey) + 1) % 4]; commit(); UI.render(); } }, stT)),
         h('div.sm.mute', t ? t.desc : ''),
         h('div.row', info, doc.cond && doc.cond.length ? h('span.chip.gold', `เงื่อนไข ${doc.cond.length}`) : null),
+        SigUI.row(F, doc, t, () => UI.render()),
         h('div.dact', h('button.btn.sm.tonal', { onclick: () => go(`#/f/${F.id}/d/${doc.id}`) }, ic('eye'), 'แก้ไข / ตัวอย่าง'), h('button.btn.sm', { disabled: skipped, onclick: () => Exporter.one(F, doc, 'docx') }, ic('word'), 'Word'), h('button.btn.sm', { disabled: skipped, onclick: () => Exporter.one(F, doc, 'pdf') }, ic('pdf'), 'PDF'),
           h('label.chk.sw', { title: 'รวมในการส่งออกทั้งชุด' }, h('input', { type: 'checkbox', checked: doc.on, onchange: e => { doc.on = e.target.checked; commit(); UI.render(); } }), h('span', 'ออกเอกสาร')), h('button.btn.ghost.sm', { onclick: menu, 'aria-label': 'เมนูเพิ่มเติม' }, ic('more'))))));
   });
@@ -3664,7 +3844,7 @@ function tabHist(F) {
       h('button.btn', { disabled: !Store.canUndo(F), onclick: () => { Store.undo(F); UI.render(); } }, ic('undo'), 'ย้อนกลับ 1 ก้าว'), h('button.btn', { disabled: !Store.canRedo(F), onclick: () => { Store.redo(F); UI.render(); } }, ic('redo'), 'ทำซ้ำ'))));
   const sn = F.snaps || [];
   box.append(h('div.card', sn.length ? sn.map(s => h('div.row.sb', { style: { padding: '8px 0', borderBottom: '1px solid var(--line)' } }, h('div', h('b', s.label), h('div.xs.mute', fmtDT(s.t))), h('div.row', h('button.btn.sm', { onclick: async () => { if (await confirmDlg(`ย้อนกลับไปที่ "${s.label}"?\nระบบจะบันทึกสถานะปัจจุบันไว้เป็นจุดย้อนกลับก่อน`, 'ย้อนกลับ')) { Store.restoreSnapshot(F, s.id); UI.render(); toast('ย้อนกลับแล้ว', 'ok'); } } }, 'ย้อนกลับไปจุดนี้'), h('button.btn.ghost.sm', { onclick: () => { F.snaps = F.snaps.filter(x => x !== s); commit(); UI.render(); } }, ic('trash'))))) : h('div.empty', 'ยังไม่มีจุดย้อนกลับ')));
-  box.append(h('div.card', h('h2', 'สำรองแฟ้มนี้'), h('div.row', h('button.btn', { onclick: async () => { const o = { app: 'docsys-admin', version: 1, exported: new Date().toISOString(), settings: Store.S, folders: [F], scans: {} }; await saveFile(new Blob([JSON.stringify(o)], { type: 'application/json' }), safeName(F.name) + '.docsys.json'); toast('สำรองแฟ้มแล้ว', 'ok'); } }, ic('download'), 'ส่งออกแฟ้มนี้ (.json)'))));
+  box.append(h('div.card', h('h2', 'สำรองแฟ้มนี้'), h('div.row', h('button.btn', { onclick: async () => { const o = { app: 'docsys-admin', version: 1, exported: new Date().toISOString(), settings: Store.shareSettings(), folders: [F], scans: {} }; await saveFile(new Blob([JSON.stringify(o)], { type: 'application/json' }), safeName(F.name) + '.docsys.json'); toast('สำรองแฟ้มแล้ว', 'ok'); } }, ic('download'), 'ส่งออกแฟ้มนี้ (.json)'))));
   return box;
 }
 
@@ -3688,6 +3868,7 @@ UI.doc = function () {
     h('button.ibtn.only-sm', { 'aria-label': 'ส่งออก', onclick: e => popMenu(e.currentTarget, [{ icon: 'word', label: 'ดาวน์โหลด Word (.docx)', fn: () => Exporter.one(F, doc, 'docx') }, { icon: 'pdf', label: 'ดาวน์โหลด PDF', fn: () => Exporter.one(F, doc, 'pdf') }, { icon: 'print', label: 'พิมพ์', fn: () => Exporter.print(F, doc) }, { icon: 'download', label: 'ZIP แยกรายฉบับ (Word)', fn: () => Exporter.one(F, doc, 'docx', { zip: true }) }]) }, ic('download'))));
   const wrap = h('div.wrap'), ed = h('div.editor'), panels = h('div.panels');
   const segEl = h('div.seg', [['text', 'เนื้อความ'], ['data', 'ข้อมูล'], ['who', F.kind === 'duty' ? 'แยกฉบับ/เงื่อนไข' : 'นักเรียน/เงื่อนไข']].map(([k, l]) => h('button' + (seg === k ? '.on' : ''), { onclick: () => { UI.dseg = k; UI.render(); } }, l)));
+  { const sr = SigUI.row(F, doc, tpl, () => UI.render()); if (sr) panels.append(sr); }
   panels.append(segEl);
   if (seg === 'text') panels.append(docTexts(F, doc, tpl, onEdit));
   else if (seg === 'data') panels.append(docData(F, doc, tpl, onEdit));
@@ -3810,6 +3991,7 @@ UI.settings = function () {
   wrap.append(acc('🏷️ ลักษณะงาน (ปรับข้อความตามงาน)', false, jt));
   wrap.append(acc('🖨️ การแสดงผล/ส่งออก', true, h('div.grid.g2',
     h('label.chk', h('input', { type: 'checkbox', checked: !!S.prefs.thaiDigits, onchange: e => { S.prefs.thaiDigits = e.target.checked; sv(); } }), 'ใช้เลขไทยในเอกสาร (๑ ๒ ๓)'),
+    h('label.chk', h('input', { type: 'checkbox', checked: S.prefs.sigStamp !== false, onchange: e => { S.prefs.sigStamp = e.target.checked; sv(); } }), 'พิมพ์วัน-เวลาที่ลงชื่อด้วยรหัสไว้ใต้ลายเซ็น'),
     h('label.chk', h('input', { type: 'checkbox', checked: !!S.prefs.share, onchange: e => { S.prefs.share = e.target.checked; sv(); } }), 'มือถือ/แท็บเล็ต: ใช้เมนูแชร์เมื่อบันทึกไฟล์'),
     h('div.field', h('label', 'คุณภาพ PDF'), h('select', { onchange: e => { S.prefs.dpi = +e.target.value; sv(); } }, [[150, 'มาตรฐาน (ไฟล์เล็ก) 150 dpi'], [200, 'ดี (แนะนำ) 200 dpi'], [300, 'สูงสุด (ไฟล์ใหญ่) 300 dpi']].map(o => h('option', { value: o[0], selected: S.prefs.dpi === o[0] }, o[1])))),
     h('div.note', 'ไฟล์ Word กำหนดภาษา th-TH และฟอนต์ TH Sarabun New ให้ครอบคลุมตัวอักษรไทย (cs/eastAsia) อัตโนมัติ — เครื่องที่เปิดควรติดตั้งฟอนต์ TH Sarabun New'))));
@@ -4226,7 +4408,7 @@ AIUI.staffPanel = function () {
         const inp = (key, ph, extra) => h('input', Object.assign({ type: 'text', value: p[key] || '', placeholder: ph, 'data-sid': p.id, oninput: e => { p[key] = e.target.value; sv(); } }, extra || {}));
         rows.append(h('div.staffrow',
           h('div.sg', inp('name', 'คำนำหน้า + ชื่อ นามสกุล', { class: 'sn' }), inp('position', 'ตำแหน่ง', { list: 'dl-pos', onchange: e => { const v = e.target.value.trim(); if (v && !(S.positions || []).includes(v)) { S.positions = (S.positions || []).concat(v); Store.touch(); drawLists(); } } }), inp('dept', 'กลุ่มสาระ/ฝ่าย', { list: 'dl-dept' }), inp('phone', 'โทรศัพท์', { type: 'tel' })),
-          h('div.sroles', p.roles.includes('teacher') ? h('button.rolechip.tt' + (TT.get(p).length ? '.on' : ''), { type: 'button', title: 'ตารางสอน (ใช้จัดสอนแทน)', onclick: () => AIUI.timetableSheet(p, draw) }, 'ตารางสอน' + (TT.get(p).length ? ` ${TT.get(p).length}` : '')) : null, Staff.roles(S).map(r => h('button.rolechip' + (p.roles.includes(r.id) ? '.on' : ''), { type: 'button', title: r.label, 'aria-pressed': p.roles.includes(r.id), onclick: () => { if (p.roles.includes(r.id)) p.roles = p.roles.filter(x => x !== r.id); else Staff.giveRole(S, p, r.id); sv(); draw(); } }, r.short)), h('button.rolechip.add', { type: 'button', title: 'เพิ่ม/แก้ไขหน้าที่', 'aria-label': 'เพิ่มหรือแก้ไขหน้าที่', onclick: () => rolesSheet() }, '＋ หน้าที่')),
+          h('div.sroles', p.roles.includes('teacher') ? h('button.rolechip.tt' + (TT.get(p).length ? '.on' : ''), { type: 'button', title: 'ตารางสอน (ใช้จัดสอนแทน)', onclick: () => AIUI.timetableSheet(p, draw) }, 'ตารางสอน' + (TT.get(p).length ? ` ${TT.get(p).length}` : '')) : null, h('button.rolechip.tt' + (Sig.ready(p) ? '.on' : ''), { type: 'button', title: 'ตั้งลายเซ็นและรหัสสำหรับลงชื่อในเอกสาร', onclick: () => SigUI.setupSheet(p, draw) }, Sig.ready(p) ? '✓ ลายเซ็น' : 'ลายเซ็น'), Staff.roles(S).map(r => h('button.rolechip' + (p.roles.includes(r.id) ? '.on' : ''), { type: 'button', title: r.label, 'aria-pressed': p.roles.includes(r.id), onclick: () => { if (p.roles.includes(r.id)) p.roles = p.roles.filter(x => x !== r.id); else Staff.giveRole(S, p, r.id); sv(); draw(); } }, r.short)), h('button.rolechip.add', { type: 'button', title: 'เพิ่ม/แก้ไขหน้าที่', 'aria-label': 'เพิ่มหรือแก้ไขหน้าที่', onclick: () => rolesSheet() }, '＋ หน้าที่')),
           h('button.xbtn', { type: 'button', title: 'ลบบุคลากร', 'aria-label': 'ลบ', onclick: async () => { if (p.roles.length && !(await confirmDlg(`ลบ "${p.name || 'รายการนี้'}" ออกจากทะเบียน?\nหน้าที่ที่กำหนดไว้จะว่างลง`, 'ลบ', true))) return; S.staff.splice(S.staff.indexOf(p), 1); sv(); draw(); } }, ic('trash'))));
       });
     }
@@ -4244,6 +4426,173 @@ AIUI.checksCard = function (F) {
   return h('div.card.checks', { style: { marginTop: '10px' } },
     h('div.row.sb', h('b', 'ตรวจความพร้อมก่อนส่งออก'), h('div.row', bad ? h('span.chip.bad', `ต้องแก้ ${bad}`) : null, warn ? h('span.chip.warn', `ควรตรวจ ${warn}`) : null)),
     h('div', { style: { marginTop: '6px' } }, list.sort((a, b) => (a.level === 'bad' ? 0 : 1) - (b.level === 'bad' ? 0 : 1)).map(i => h('a.chkitem.' + i.level, { href: i.tab === 'settings' ? '#/settings' : `#/f/${F.id}/${i.tab}` }, ic(i.level === 'bad' ? 'alert' : 'info'), h('span', i.text), ic('down')))));
+};
+
+/* ---- 73-sign-ui ---- */
+'use strict';
+/* ===========================================================
+   73-sign-ui.js — หน้าจอลายเซ็นครู: ตั้งลายเซ็น/รหัส + ปุ่มลงชื่อในเอกสาร
+   =========================================================== */
+const SigUI = {};
+const SIG_INK = [11, 31, 77];            // น้ำเงินเข้ม (พิมพ์ขาวดำก็ชัด)
+
+/* ---------- แปลงรูปถ่ายลายเซ็นบนกระดาษขาว → ลายเซ็นพื้นโปร่งใส ---------- */
+SigUI.inkFromPhoto = function (cv) {
+  const w = cv.width, hgt = cv.height, ctx = cv.getContext('2d'), id = ctx.getImageData(0, 0, w, hgt), d = id.data, lum = new Float32Array(w * hgt);
+  for (let i = 0; i < w * hgt; i++) lum[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  // ระดับพื้นกระดาษรายบล็อก (เปอร์เซ็นไทล์ที่ 85) เพื่อทนแสงไม่เท่ากัน
+  const B = 40, gx = Math.max(1, Math.ceil(w / B)), gy = Math.max(1, Math.ceil(hgt / B)), bg = new Float32Array(gx * gy);
+  for (let by = 0; by < gy; by++) for (let bx = 0; bx < gx; bx++) {
+    const s = []; for (let y = by * B; y < Math.min(hgt, (by + 1) * B); y += 3) for (let x = bx * B; x < Math.min(w, (bx + 1) * B); x += 3) s.push(lum[y * w + x]);
+    s.sort((a, b) => a - b); bg[by * gx + bx] = s.length ? s[Math.floor(s.length * 0.85)] : 255;
+  }
+  const bgAt = (x, y) => { const fx = Math.min(gx - 1, Math.max(0, x / B - 0.5)), fy = Math.min(gy - 1, Math.max(0, y / B - 0.5)), x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(gx - 1, x0 + 1), y1 = Math.min(gy - 1, y0 + 1), tx = fx - x0, ty = fy - y0; return (bg[y0 * gx + x0] * (1 - tx) + bg[y0 * gx + x1] * tx) * (1 - ty) + (bg[y1 * gx + x0] * (1 - tx) + bg[y1 * gx + x1] * tx) * ty; };
+  for (let y = 0; y < hgt; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, b = Math.max(60, bgAt(x, y)), hi = b * 0.82, lo = b * 0.45, a = Math.max(0, Math.min(1, (hi - lum[i]) / (hi - lo)));
+    d[i * 4] = SIG_INK[0]; d[i * 4 + 1] = SIG_INK[1]; d[i * 4 + 2] = SIG_INK[2]; d[i * 4 + 3] = Math.round(a * 255);
+  }
+  ctx.putImageData(id, 0, 0); return cv;
+};
+
+/* ---------- ตัดขอบว่าง + ย่อขนาด → {img: dataURL(PNG), w, h} ---------- */
+SigUI.trim = function (cv) {
+  const w = cv.width, hgt = cv.height, d = cv.getContext('2d').getImageData(0, 0, w, hgt).data;
+  let x0 = w, y0 = hgt, x1 = -1, y1 = -1, cnt = 0;
+  for (let y = 0; y < hgt; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { cnt++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (cnt < 30 || x1 < 0) return null;
+  const m = 6; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(hgt - 1, y1 + m);
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k = Math.min(1, 520 / cw, 200 / ch), ow = Math.max(8, Math.round(cw * k)), oh = Math.max(8, Math.round(ch * k));
+  const o = document.createElement('canvas'); o.width = ow; o.height = oh; const c = o.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(cv, x0, y0, cw, ch, 0, 0, ow, oh);
+  return { img: o.toDataURL('image/png'), w: ow, h: oh };
+};
+
+/* ---------- แป้นเขียนลายเซ็น ---------- */
+SigUI.pad = function () {
+  const W = 720, H = 260, cv = h('canvas.sigpad', { width: W, height: H, 'aria-label': 'พื้นที่เขียนลายเซ็น' }), ctx = cv.getContext('2d');
+  let drawing = false, last = null, mid = null, dirty = false, listener = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+  const ink = () => { ctx.strokeStyle = ctx.fillStyle = `rgb(${SIG_INK.join(',')})`; ctx.lineWidth = 4.2; ctx.lineCap = ctx.lineJoin = 'round'; };
+  const mark = () => { if (!dirty) { dirty = true; if (listener) listener(); } };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) { } drawing = true; last = mid = pos(e); ink(); ctx.beginPath(); ctx.arc(last.x, last.y, 2.2, 0, 7); ctx.fill(); mark(); });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); const p = pos(e), m = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 }; ink(); ctx.beginPath(); ctx.moveTo(mid.x, mid.y); ctx.quadraticCurveTo(last.x, last.y, m.x, m.y); ctx.stroke(); last = p; mid = m; });
+  const end = () => { drawing = false; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', end);
+  return {
+    el: cv, isDirty: () => dirty, onDirty: fn => { listener = fn; },
+    clear() { ctx.clearRect(0, 0, W, H); dirty = false; if (listener) listener(false); },
+    async putFile(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('เปิดรูปไม่ได้')); i.src = url; });
+        const k = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight)), tw = Math.max(1, Math.round(im.naturalWidth * k)), th = Math.max(1, Math.round(im.naturalHeight * k));
+        const t = document.createElement('canvas'); t.width = tw; t.height = th; const c = t.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, tw, th); c.drawImage(im, 0, 0, tw, th);
+        SigUI.inkFromPhoto(t);
+        const tr = SigUI.trim(t); if (!tr) throw new Error('ไม่พบลายเซ็นในรูป — ถ่ายให้เห็นลายเซ็นบนกระดาษขาวชัด ๆ');
+        const sm = new Image(); await new Promise(res => { sm.onload = res; sm.src = tr.img; });
+        ctx.clearRect(0, 0, W, H); const s = Math.min((W * 0.92) / tr.w, (H * 0.86) / tr.h); ctx.drawImage(sm, (W - tr.w * s) / 2, (H - tr.h * s) / 2, tr.w * s, tr.h * s);
+        dirty = false; mark();
+      } finally { URL.revokeObjectURL(url); }
+    },
+    png() { return dirty ? SigUI.trim(cv) : null; }
+  };
+};
+
+const fill = (el, ...kids) => el.replaceChildren(...kids.filter(Boolean));
+const sigNameOf = p => nbName(p.name) || 'ไม่มีชื่อ';
+const pinInput = (ph) => h('input.pin', { type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: 8, autocomplete: 'off', placeholder: ph || '••••', 'aria-label': ph || 'รหัสลงชื่อ' });
+const sigErr = r => r.err === 'wrong' ? `รหัสไม่ถูกต้อง (เหลืออีก ${r.left} ครั้งก่อนล็อกชั่วคราว)` : r.err === 'locked' ? `ใส่รหัสผิดหลายครั้ง — รออีก ${r.wait} วินาที แล้วลองใหม่` : r.err === 'noset' ? 'ยังไม่ได้ตั้งลายเซ็นและรหัส' : (r.msg || 'ตรวจรหัสไม่สำเร็จ');
+
+/* ---------- ตั้งลายเซ็น + รหัสของบุคลากร ---------- */
+SigUI.setupSheet = function (p, onDone) {
+  const body = h('div'), has = Sig.ready(p); let unlocked = !has;
+  const s = openSheet(`ลายเซ็นและรหัสลงชื่อ — ${sigNameOf(p)}`, body, { wide: true });
+  const gate = () => {
+    const pin = pinInput('รหัสเดิม'), msg = h('div.sigmsg'); const go1 = async () => { const r = await Sig.verify(p, pin.value); if (r.ok) { unlocked = true; editor(); } else { msg.textContent = sigErr(r); msg.className = 'sigmsg bad'; pin.value = ''; pin.focus(); } };
+    pin.addEventListener('keydown', e => { if (e.key === 'Enter') go1(); });
+    fill(body, h('p.sm', 'ใส่รหัสเดิมก่อนจึงจะแก้ไขลายเซ็นหรือเปลี่ยนรหัสได้'), h('div.field', h('label', 'รหัสลงชื่อ'), pin), msg,
+      h('div.row.sb', { style: { marginTop: '14px' } },
+        h('button.btn.sm.ghost', { type: 'button', onclick: async () => { if (await confirmDlg(`ลืมรหัส?\nระบบจะล้างลายเซ็นและรหัสของ ${sigNameOf(p)} แล้วให้ตั้งใหม่\n(ลายเซ็นที่ลงในเอกสารไปแล้วยังอยู่ตามเดิม)`, 'ล้างและตั้งใหม่', true)) { Sig.reset(p); Store.touch(); s.close(); toast('ล้างลายเซ็นและรหัสแล้ว — ตั้งใหม่ได้เลย', 'ok'); if (onDone) onDone(); SigUI.setupSheet(p, onDone); } } }, 'ลืมรหัส?'),
+        h('div.row', h('button.btn', { type: 'button', onclick: () => s.close() }, 'ยกเลิก'), h('button.btn.pri', { type: 'button', onclick: go1 }, 'ยืนยัน'))));
+    setTimeout(() => pin.focus(), 80);
+  };
+  const editor = () => {
+    const pad = SigUI.pad(), msg = h('div.sigmsg'), p1 = pinInput(has ? 'รหัสใหม่ (เว้นว่าง = ใช้รหัสเดิม)' : 'ตั้งรหัส 4–8 หลัก'), p2 = pinInput('ยืนยันรหัสอีกครั้ง');
+    const cur = has ? h('div.sigcur', h('div.xs.mute', 'ลายเซ็นปัจจุบัน (ถ้าไม่เขียนใหม่ จะใช้อันนี้ต่อ)'), h('img', { src: p.sig.img, alt: 'ลายเซ็นปัจจุบัน' })) : null;
+    const file = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await pad.putFile(f); msg.textContent = ''; } catch (err) { msg.textContent = err.message; msg.className = 'sigmsg bad'; } } });
+    const empty = h('div.sighint', 'เขียนลายเซ็นตรงนี้ด้วยนิ้ว ปากกาสไตลัส หรือเมาส์');
+    pad.onDirty(d => { empty.style.display = d === false ? '' : 'none'; });
+    const save = async () => {
+      msg.className = 'sigmsg'; msg.textContent = '';
+      const png = pad.png(); if (!png && !has) { msg.textContent = 'เขียนลายเซ็นหรือเลือกรูปลายเซ็นก่อน'; msg.className = 'sigmsg bad'; return; }
+      const a = p1.value.trim(), b = p2.value.trim();
+      if (!has || a || b) { const w = PinHash.weak(a); if (w) { msg.textContent = w; msg.className = 'sigmsg bad'; p1.focus(); return; } if (a !== b) { msg.textContent = 'รหัสสองช่องไม่ตรงกัน'; msg.className = 'sigmsg bad'; p2.focus(); return; } }
+      try {
+        const pin = (!has || a) ? await PinHash.make(a) : p.sig.pin, base = png || { img: p.sig.img, w: p.sig.w, h: p.sig.h };
+        p.sig = { img: base.img, w: base.w, h: base.h, pin, at: Date.now(), fails: 0, lock: 0 };
+        Store.touch(); s.close(); toast(`บันทึกลายเซ็นและรหัสของ ${sigNameOf(p)} แล้ว`, 'ok'); if (onDone) onDone();
+      } catch (err) { msg.textContent = 'บันทึกไม่สำเร็จ: ' + err.message; msg.className = 'sigmsg bad'; }
+    };
+    fill(body, 
+      h('p.sm.mute', { style: { margin: '0 0 8px' } }, 'ตั้งครั้งเดียว — ภายหลังเวลาลงชื่อในเอกสาร ครูแค่ใส่รหัส ภาพลายเซ็นจะขึ้นในเอกสารให้เอง'),
+      cur, h('div.sigwrap', pad.el, empty),
+      h('div.row', { style: { margin: '8px 0 12px' } }, h('button.btn.sm', { type: 'button', onclick: () => { pad.clear(); msg.textContent = ''; } }, ic('trash'), 'ล้างแป้น'), h('button.btn.sm', { type: 'button', onclick: () => file.click() }, ic('upload'), 'ใช้รูปถ่ายลายเซ็นบนกระดาษขาว'), file),
+      h('div.grid.g2', h('div.field', h('label', has ? 'เปลี่ยนรหัส (ไม่บังคับ)' : 'รหัสลงชื่อ (ตัวเลข 4–8 หลัก)'), p1), h('div.field', h('label', 'ยืนยันรหัส'), p2)),
+      msg,
+      h('div.note', { style: { margin: '10px 0' } }, 'รหัสถูกเก็บเป็นค่าแฮชในเครื่องนี้ ไม่เก็บตัวเลขจริง — ครูควรจำรหัสของตัวเองและไม่บอกผู้อื่น ลายเซ็นและรหัสจะอยู่ในไฟล์ "สำรองข้อมูล" ทั้งระบบด้วย ควรเก็บไฟล์สำรองให้ปลอดภัย'),
+      h('div.row.sb',
+        has ? h('button.btn.sm.danger', { type: 'button', onclick: async () => { if (await confirmDlg(`ลบลายเซ็นและรหัสของ ${sigNameOf(p)}?\n(ลายเซ็นที่ลงในเอกสารไปแล้วยังอยู่ตามเดิม)`, 'ลบ', true)) { Sig.reset(p); Store.touch(); s.close(); if (onDone) onDone(); } } }, 'ลบลายเซ็น/รหัส') : h('span'),
+        h('div.row', h('button.btn', { type: 'button', onclick: () => s.close() }, 'ยกเลิก'), h('button.btn.pri', { type: 'button', onclick: save }, 'บันทึก'))));
+  };
+  unlocked ? editor() : gate();
+};
+
+/* ---------- ลงชื่อในเอกสาร (ครูกดเองและใส่รหัส) ---------- */
+SigUI.signDlg = function (F, doc, slot, onDone) {
+  const S = Store.S, cands = Sig.candidates(S, F);
+  if (!cands.length) { toast('ยังไม่ได้ระบุครูในแฟ้มนี้ (แท็บ "ข้อมูล" › ครูผู้ควบคุม)', 'err', 4500); return; }
+  const body = h('div'); let sel = 0;
+  const s = openSheet(`ลงชื่อ ${slot.label}`, body);
+  const draw = () => {
+    const c = cands[sel], p = c.p, st = Sig.state(S, F, doc, slot.id), pin = pinInput('รหัสลงชื่อ'), msg = h('div.sigmsg', { 'aria-live': 'polite' });
+    const nStu = activeStudents(F, doc).length, ev = (F.d && F.d.eventName) || '';
+    const who = h('div.signers', cands.map((x, i) => { const ok = Sig.ready(x.p); return h('label.signer' + (i === sel ? '.on' : ''), h('input', { type: 'radio', name: 'signer', checked: i === sel, onchange: () => { sel = i; draw(); } }), h('span.sn', nbName(x.t.name)), h('span.chip' + (ok ? '.ok' : '.gray'), ok ? 'พร้อมลงชื่อ' : x.p ? 'ยังไม่ตั้งลายเซ็น' : 'ไม่อยู่ในทะเบียน')); }));
+    const fire = async () => {
+      if (!pin.value) { pin.focus(); return; }
+      btn.disabled = true; const r = await Sig.sign(S, F, doc, slot.id, p, pin.value); btn.disabled = false;
+      if (r.ok) { Store.touch(F); s.close(); toast(`ลงชื่อแล้ว — ${sigNameOf(p)}`, 'ok'); if (onDone) onDone(); }
+      else { msg.textContent = sigErr(r); msg.className = 'sigmsg bad shake'; pin.value = ''; pin.focus(); setTimeout(() => msg.classList.remove('shake'), 500); }
+    };
+    const btn = h('button.btn.pri', { type: 'button', onclick: fire }, ic('pen'), 'ลงชื่อ');
+    pin.addEventListener('keydown', e => { if (e.key === 'Enter') fire(); });
+    let action;
+    if (Sig.ready(p)) action = h('div', h('div.field', h('label', `รหัสลงชื่อของ ${sigNameOf(p)}`), pin), msg,
+      h('div.sigprev', h('img', { src: p.sig.img, alt: 'ตัวอย่างลายเซ็น' }), h('div.sigprevline'), h('div.xs.mute', `(${nbName(p.name)})`)),
+      h('div.row.sb', { style: { marginTop: '12px' } }, h('button.btn.sm.ghost', { type: 'button', onclick: () => SigUI.setupSheet(p, draw) }, 'เปลี่ยนรหัส/ลายเซ็น'), h('div.row', h('button.btn', { type: 'button', onclick: () => s.close() }, 'ยกเลิก'), btn)));
+    else action = h('div', h('div.note.warn', p ? `${sigNameOf(p)} ยังไม่ได้ตั้งลายเซ็นและรหัส — ตั้งครั้งเดียวแล้วลงชื่อได้ทุกเอกสาร` : `${nbName(c.t.name)} ยังไม่อยู่ในทะเบียนบุคลากร — เพิ่มเข้าทะเบียนก่อนจึงจะตั้งลายเซ็นได้`),
+      h('div.row.end', { style: { marginTop: '12px' } }, h('button.btn', { type: 'button', onclick: () => s.close() }, 'ปิด'),
+        h('button.btn.pri', { type: 'button', onclick: () => { let q = p; if (!q) { q = { id: uid(), name: c.t.name, position: c.t.position || 'ครู', dept: c.t.dept || '', phone: c.t.phone || '', roles: ['teacher'] }; S.staff.push(q); Staff.derive(S); Store.touch(); c.p = q; } SigUI.setupSheet(q, draw); } }, ic('pen'), p ? 'ตั้งลายเซ็นและรหัส' : 'เพิ่มเข้าทะเบียนและตั้งลายเซ็น')));
+    fill(body, 
+      h('div.sigsum', h('div', h('b', doc.title)), ev ? h('div.sm', ev) : null, nStu ? h('div.sm', `รายชื่อนักเรียน ${nStu} คน`) : null),
+      st.rec ? h('div.note' + (st.st === 'ok' ? '' : '.warn'), { style: { margin: '8px 0' } }, st.st === 'ok' ? `ลงชื่อแล้วโดย ${st.rec.name} (${fmtDT(st.rec.at)}) — ลงชื่อใหม่จะแทนที่อันเดิม` : `เนื้อหาเอกสารเปลี่ยนหลังลงชื่อเมื่อ ${fmtDT(st.rec.at)} — ต้องลงชื่อใหม่`) : null,
+      cands.length > 1 ? h('div.lbl', 'ผู้ลงชื่อ') : null, cands.length > 1 ? who : null,
+      h('div.sm.mute', { style: { margin: '8px 0' } }, 'การลงชื่อผูกกับเนื้อหาเอกสารตอนนี้ — ถ้าแก้รายชื่อหรือข้อความภายหลัง ต้องลงชื่อใหม่'),
+      action);
+    if (Sig.ready(p)) setTimeout(() => pin.focus(), 80);
+  };
+  draw();
+};
+
+/* ---------- แถบสถานะ/ปุ่มลงชื่อ (ใช้ในรายการเอกสารและหน้าแก้ไข) ---------- */
+SigUI.row = function (F, doc, tpl, onDone) {
+  const slots = Sig.slots(tpl); if (!slots.length) return null;
+  const S = Store.S;
+  return h('div.sigrows', slots.map(sl => {
+    const st = Sig.state(S, F, doc, sl.id);
+    const chip = st.st === 'ok' ? h('span.chip.ok', `✓ ${st.rec.name} • ${fmtDT(st.rec.at)}`) : st.st === 'stale' ? h('span.chip.warn', 'เนื้อหาเปลี่ยนหลังลงชื่อ — ต้องลงชื่อใหม่') : h('span.chip.gray', 'ยังไม่ลงชื่อ');
+    return h('div.sigrow', h('span.sigl', ic('pen'), `ลายเซ็น${sl.label}`), chip,
+      h('button.btn.sm' + (st.st === 'ok' ? '' : '.tonal'), { type: 'button', onclick: () => SigUI.signDlg(F, doc, sl, onDone) }, st.st === 'ok' ? 'ลงชื่อใหม่' : 'ลงชื่อ'),
+      st.rec ? h('button.btn.sm.ghost', { type: 'button', title: 'เอาลายเซ็นออกจากเอกสารนี้', onclick: async () => { if (await confirmDlg(`ยกเลิกการลงชื่อ${sl.label}ในเอกสารนี้?`, 'ยกเลิกการลงชื่อ', true)) { Sig.clear(doc, sl.id); Store.touch(F); if (onDone) onDone(); } } }, 'ยกเลิกการลงชื่อ') : null);
+  }));
 };
 
 /* ---- 65-scan-ui ---- */

@@ -484,6 +484,16 @@ svg.flip{transform:scaleX(-1)}
 .ttgrid .ttc.ro.has{background:var(--blue-bg);color:var(--blue-d);font-weight:600}
 .rolechip.tt{border-style:dashed}
 .rolechip.tt.on{border-style:solid}
+.rolechip.add{border-style:dashed;font-weight:700;color:var(--blue)}
+.rolelist,.poslist{display:flex;flex-direction:column;gap:8px}
+.rolerow{border:1px solid var(--edge);border-radius:var(--r-sm);padding:8px;background:#fff}
+.rolerow .line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rolerow .rname{flex:2 1 230px;min-width:0}
+.rolerow .rshort{flex:1 1 120px;min-width:0}
+.rolerow input[type=text]{min-height:42px}
+.rolerow .hint{font-size:13px;color:var(--mute);margin-top:6px;word-break:break-word}
+.posrow{display:flex;gap:8px;align-items:center}
+.posrow input{flex:1;min-width:0;min-height:42px}
 </style>
 </head>
 <body>
@@ -1479,6 +1489,7 @@ function makeVars(S, F, d, sts, cur) {
     วันไปราชการ: dutyDays(d)
   };
   v.จำนวนวัน = days;
+  const rv = Staff.roleVars(S); Object.keys(rv).forEach(k => { if (!(k in v)) v[k] = rv[k]; });   // ตำแหน่งที่ผู้ใช้เพิ่มเอง
   return v;
 }
 /** ค่าสำหรับตัวเลือกเงื่อนไข (รหัสจริง) */
@@ -2081,7 +2092,7 @@ const DEFAULT_SETTINGS = () => ({
   drivers: [{ name: 'นายพนักงาน ขับรถ' }],
   jobTypes: clone(DEFAULT_JOBTYPES),
   prefs: { thaiDigits: false, dpi: 200, quality: 0.86, share: false },
-  ai: DEFAULT_AI(), positions: DEFAULT_POSITIONS.slice()
+  ai: DEFAULT_AI(), positions: DEFAULT_POSITIONS.slice(), customRoles: [], roleEdits: {}
 });
 
 function newDoc(tplId, extra) {
@@ -2488,7 +2499,7 @@ AI.write = async function (o) {
   const c = AI.cfg(), mode = AI.WRITE_MODES.find(m => m.id === o.mode) || null;
   const names = c.maskNames ? AI.knownPeople(o.F) : [], mk = AI.makeMasker(names);
   const M = s => c.maskNames ? mk.mask(s) : s;
-  const V0 = o.V0 || {}, groups = (typeof VAR_GROUPS !== 'undefined' ? VAR_GROUPS : []);
+  const V0 = o.V0 || {}, groups = (typeof varGroups !== 'undefined' ? varGroups(Store.S) : []);
   const showVal = ['กิจกรรม', 'สถานที่/วันเวลา'];
   const cat = groups.map(([g, ks]) => `${g}: ` + ks.map(k => (showVal.includes(g) && c.sendEvent && V0[k] !== undefined && String(V0[k]).trim()) ? `{{${k}}}="${M(String(V0[k]).slice(0, 70))}"` : `{{${k}}}`).join('  ')).join('\n');
   const extra = Object.keys(V0).filter(k => !groups.some(([, ks]) => ks.includes(k)));
@@ -2540,7 +2551,7 @@ AI.normStudent = s => {
   return { id: uid(), prefix: fixPrefixAdult(s.prefix), first: String(s.first || '').trim(), last: String(s.last || '').trim(), cls, team: String(s.team || '').trim(), no: String(s.no || '').trim(), guardian: String(s.guardian || '').trim(), phone: String(s.phone || '').trim(), include: true };
 };
 AI.normStaff = p => {
-  p = p || {}; const roles = (Array.isArray(p.roles) ? p.roles : []).filter(r => STAFF_ROLES.some(x => x.id === r));
+  p = p || {}; const roles = (Array.isArray(p.roles) ? p.roles : []).filter(r => Staff.roles(Store.S).some(x => x.id === r));
   return { id: uid(), name: String(p.name || '').replace(/\s+/g, ' ').trim(), position: String(p.position || '').trim(), dept: String(p.dept || '').trim(), phone: String(p.phone || '').trim(), roles };
 };
 AI.normalize = function (kind, j) {
@@ -2570,12 +2581,34 @@ const STAFF_ROLES = [
 const DEFAULT_POSITIONS = ['ผู้อำนวยการโรงเรียน', 'รองผู้อำนวยการโรงเรียน', 'หัวหน้ากลุ่มสาระการเรียนรู้', 'หัวหน้างาน', 'ครู', 'ครูผู้ช่วย', 'ครูชำนาญการ', 'ครูชำนาญการพิเศษ', 'ครูเชี่ยวชาญ', 'พนักงานราชการ', 'ครูอัตราจ้าง', 'ครูพิเศษ', 'เจ้าหน้าที่ธุรการ', 'เจ้าหน้าที่การเงิน', 'เจ้าหน้าที่พัสดุ', 'พนักงานขับรถ', 'นักการภารโรง', 'ลูกจ้างประจำ'];
 const ADULT_PREFIXES = ['ว่าที่ร้อยตรีหญิง', 'ว่าที่ร้อยตรี', 'ว่าที่ ร.ต.หญิง', 'ว่าที่ ร.ต.', 'ผู้ช่วยศาสตราจารย์', 'ศาสตราจารย์', 'นางสาว', 'ด.ช.', 'ด.ญ.', 'น.ส.', 'นาง', 'นาย', 'ดร.', 'ผศ.', 'รศ.', 'ศ.', 'ว่าที่', 'พ.ต.', 'พ.ท.', 'ร.ต.อ.', 'จ.ส.อ.', 'ส.อ.', 'ครู'];
 const Staff = {
+  /** หน้าที่ทั้งหมด = หน้าที่มาตรฐาน (แก้ชื่อได้) + หน้าที่ที่ผู้ใช้เพิ่มเอง */
+  roles(S) {
+    const ed = (S && S.roleEdits) || {};
+    return STAFF_ROLES.map(r => Object.assign({}, r, ed[r.id] && ed[r.id].label ? { label: ed[r.id].label } : {}, ed[r.id] && ed[r.id].short ? { short: ed[r.id].short } : {}))
+      .concat(((S && S.customRoles) || []).map(r => ({ id: r.id, label: r.label || '(ยังไม่ตั้งชื่อ)', short: r.short || r.label || '?', single: !!r.single, custom: true })));
+  },
+  role(S, id) { return Staff.roles(S).find(r => r.id === id) || null; },
+  /** ชื่อตัวแปรในเอกสารของหน้าที่ที่เพิ่มเอง  เช่น "หัวหน้างานวัดผล" → {{หัวหน้างานวัดผล}} และ {{ตำแหน่งหัวหน้างานวัดผล}} */
+  varName(label) { return String(label || '').replace(/[\s{}#\/|&!=<>'"]+/g, ''); },
+  /** ตัวแปรเอกสารจากหน้าที่ที่เพิ่มเอง (ชื่อผู้ดำรงตำแหน่ง / ตำแหน่ง) */
+  roleVars(S) {
+    const out = {};
+    ((S && S.customRoles) || []).forEach(r => {
+      const k = Staff.varName(r.label); if (!k) return;
+      const who = (S.staff || []).filter(p => (p.roles || []).includes(r.id) && p.name);
+      out[k] = joinTH(who.map(p => nbName(p.name)));
+      out['ตำแหน่ง' + k] = (who[0] && who[0].position) || r.label;
+    });
+    return out;
+  },
   strip(name) { let s = String(name || '').replace(/[\s ]+/g, ''); for (const p of ADULT_PREFIXES.slice().sort((a, b) => b.length - a.length)) { const q = p.replace(/\s/g, ''); if (s.startsWith(q) && s.length > q.length + 2) { s = s.slice(q.length); break; } } return s; },
   key(name) { return Staff.strip(name); },
   find(S, name) { const k = Staff.key(name); return k ? (S.staff || []).find(p => Staff.key(p.name) === k) : null; },
   /** สร้างทะเบียนจากรายการเดิม (ผู้ลงนาม/หัวหน้า/ครู/พนักงานขับรถ) ครั้งแรกที่ยังไม่มี */
   ensure(S) {
     if (!Array.isArray(S.positions) || !S.positions.length) S.positions = DEFAULT_POSITIONS.slice();
+    if (!Array.isArray(S.customRoles)) S.customRoles = [];
+    if (!S.roleEdits || typeof S.roleEdits !== 'object') S.roleEdits = {};
     if (!S.ai) S.ai = DEFAULT_AI();
     if (Array.isArray(S.staff)) { Staff.derive(S); return false; }
     const list = [], idx = new Map();
@@ -2618,16 +2651,23 @@ const Staff = {
   },
   /** ให้หน้าที่ (หน้าที่แบบมีคนเดียวจะย้ายมาจากคนเดิม) */
   giveRole(S, p, role) {
-    const def = STAFF_ROLES.find(r => r.id === role); if (!def) return;
+    const def = Staff.role(S, role); if (!def) return;
     if (def.single) (S.staff || []).forEach(o => { if (o !== p) o.roles = (o.roles || []).filter(x => x !== role); });
     if (!p.roles.includes(role)) p.roles.push(role);
   },
   csv(S) {
-    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', lab = id => (STAFF_ROLES.find(r => r.id === id) || {}).short || id;
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"', lab = id => (Staff.role(S, id) || {}).short || id;
     const rows = [['ชื่อ-สกุล', 'ตำแหน่ง', 'กลุ่มสาระ/ฝ่าย', 'โทรศัพท์', 'หน้าที่ในเอกสาร']].concat((S.staff || []).map(p => [p.name, p.position, p.dept, p.phone, (p.roles || []).map(lab).join(' / ')]));
     return '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n');
   }
 };
+
+/** กลุ่มตัวแปรสำหรับตัวเลือก "แทรกตัวแปร" และพรอมต์ AI — รวมตำแหน่งที่ผู้ใช้เพิ่มเอง */
+function varGroups(S) {
+  const extra = []; ((S && S.customRoles) || []).forEach(r => { const k = Staff.varName(r.label); if (k && !RESERVED_VARS.has(k)) extra.push(k, 'ตำแหน่ง' + k); });
+  return extra.length ? VAR_GROUPS.concat([['ตำแหน่งที่เพิ่มเอง', extra]]) : VAR_GROUPS;
+}
+const RESERVED_VARS = new Set(VAR_GROUPS.flatMap(g => g[1]).concat(['ประเภทงาน']));
 
 /* ---------- แยกข้อความบุคลากรแบบง่าย (ไม่ใช้ AI) ---------- */
 const POS_RE = /(ผู้อำนวยการ|รองผู้อำนวยการ|ครู|พนักงาน|เจ้าหน้าที่|ธุรการ|หัวหน้า|ผู้ช่วย|ลูกจ้าง|นักการ|คนขับ|ภารโรง|การเงิน|พัสดุ|บรรณารักษ์)/;
@@ -3665,7 +3705,7 @@ function docTexts(F, doc, tpl, onEdit) {
     const ta = h('textarea', { rows: t.rows || 3, class: changed ? 'ov' : '', value: cur, oninput: e => { doc.text[t.key] = e.target.value; ta.classList.toggle('ov', e.target.value !== t.def); rst.style.display = e.target.value !== t.def ? '' : 'none'; commit(); onEdit(); } });
     const rst = h('button.chip.gold', { style: { display: changed ? '' : 'none' }, onclick: () => { delete doc.text[t.key]; commit(); UI.render(); } }, '↺ คืนข้อความเดิม');
     const ins = h('select', { onchange: e => { if (!e.target.value) return; const tok = e.target.value.startsWith('#if') ? '{{#if ' + e.target.value.slice(4) + '}}…{{else}}…{{/if}}' : '{{' + e.target.value + '}}'; const s = ta.selectionStart || ta.value.length; ta.value = ta.value.slice(0, s) + tok + ta.value.slice(ta.selectionEnd || s); ta.dispatchEvent(new Event('input')); e.target.value = ''; ta.focus(); } },
-      h('option', { value: '' }, '＋ แทรกตัวแปร…'), VAR_GROUPS.map(([g, ks]) => h('optgroup', { label: g }, ks.map(k => h('option', { value: k }, `${k}  →  ${String(V0[k] === undefined ? '' : V0[k]).slice(0, 28)}`)))), h('optgroup', { label: 'เงื่อนไข' }, h('option', { value: '#if จำนวนวัน>1' }, 'ถ้าหลายวัน…'), h('option', { value: '#if จำนวนทีม>0' }, 'ถ้ามีทีม…'), h('option', { value: '#if เบิกเบี้ยเลี้ยง' }, 'ถ้าขอเบี้ยเลี้ยง…'), h('option', { value: '#if จำนวนนักเรียน>1' }, 'ถ้านักเรียนหลายคน…')));
+      h('option', { value: '' }, '＋ แทรกตัวแปร…'), varGroups(Store.S).map(([g, ks]) => h('optgroup', { label: g }, ks.map(k => h('option', { value: k }, `${k}  →  ${String(V0[k] === undefined ? '' : V0[k]).slice(0, 28)}`)))), h('optgroup', { label: 'เงื่อนไข' }, h('option', { value: '#if จำนวนวัน>1' }, 'ถ้าหลายวัน…'), h('option', { value: '#if จำนวนทีม>0' }, 'ถ้ามีทีม…'), h('option', { value: '#if เบิกเบี้ยเลี้ยง' }, 'ถ้าขอเบี้ยเลี้ยง…'), h('option', { value: '#if จำนวนนักเรียน>1' }, 'ถ้านักเรียนหลายคน…')));
     box.append(h('div.fl', h('div.top', h('label.lbl', t.label), rst), ta, h('div.vars', ins, h('button.btn.sm.tonal', { type: 'button', onclick: () => AIUI.writer({ F, doc, tpl, t, ta, V0 }) }, ic('sparkle'), 'ผู้ช่วยเขียน'))));
   });
   return box;
@@ -4017,7 +4057,7 @@ AIUI.preview_staff = function (r, o) {
   list.forEach(p => box.append(h('div.sr' + (p.dup ? '.dup' : ''),
     h('input', { type: 'checkbox', checked: true, style: { width: '24px', height: '24px' }, onchange: e => { p.include = e.target.checked; upd(); } }),
     rowInp(p, 'name', 'ชื่อ-สกุล'), rowInp(p, 'position', 'ตำแหน่ง', '', { list: 'dl-pos' }), rowInp(p, 'dept', 'กลุ่มสาระ/ฝ่าย', '', { list: 'dl-dept' }), rowInp(p, 'phone', 'โทร'),
-    p.dup ? h('span.chip.warn', { title: 'มีชื่อนี้ในทะเบียนแล้ว — จะเติมเฉพาะช่องที่ยังว่าง' }, 'มีแล้ว') : (p.roles && p.roles.length ? h('span.chip', p.roles.map(x => (STAFF_ROLES.find(y => y.id === x) || {}).short).join(',')) : h('span.chip.ok', 'ใหม่')))));
+    p.dup ? h('span.chip.warn', { title: 'มีชื่อนี้ในทะเบียนแล้ว — จะเติมเฉพาะช่องที่ยังว่าง' }, 'มีแล้ว') : (p.roles && p.roles.length ? h('span.chip', p.roles.map(x => (Staff.roles(Store.S).find(y => y.id === x) || {}).short).join(',')) : h('span.chip.ok', 'ใหม่')))));
   if (!list.length) box.append(aiNote('warn', 'ไม่พบรายชื่อบุคลากร — ลองวางข้อความให้ชัดขึ้น หรือใช้รูปที่คมชัด'));
   upd();
   const apply = () => {
@@ -4103,14 +4143,62 @@ AIUI.staffPanel = function () {
     const ds = new Set(['กลุ่มสาระการเรียนรู้ภาษาไทย', 'กลุ่มสาระการเรียนรู้คณิตศาสตร์', 'กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี', 'กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม', 'กลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา', 'กลุ่มสาระการเรียนรู้ศิลปะ', 'กลุ่มสาระการเรียนรู้การงานอาชีพ', 'กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ', 'กลุ่มบริหารวิชาการ', 'กลุ่มบริหารทั่วไป', 'กลุ่มบริหารงบประมาณ', 'กลุ่มบริหารงานบุคคล']);
     S.staff.forEach(p => { if (p.dept) ds.add(p.dept); }); dlDept.innerHTML = ''; ds.forEach(x => dlDept.appendChild(h('option', { value: x })));
   };
+  /* จัดการรายการตำแหน่ง: เพิ่ม/แก้ชื่อ (แก้แล้วอัปเดตทุกคนที่ใช้ตำแหน่งนี้)/ลบ */
   const posSheet = () => {
-    const ta = h('textarea', { rows: 12, value: (S.positions || []).join('\n') });
-    const s = openSheet('จัดการรายการตำแหน่ง', h('div', h('div.help.sm.mute', { style: { marginBottom: '8px' } }, 'หนึ่งบรรทัดต่อหนึ่งตำแหน่ง — รายการนี้ใช้เป็นตัวเลือกในช่อง "ตำแหน่ง" (พิมพ์ตำแหน่งอื่นนอกรายการก็ได้เสมอ)'), ta,
-      h('div.row.sb', { style: { marginTop: '12px' } }, h('button.btn.ghost', { type: 'button', onclick: () => { ta.value = DEFAULT_POSITIONS.join('\n'); } }, 'คืนค่าเริ่มต้น'), h('div.row', h('button.btn', { type: 'button', onclick: () => s.close() }, 'ยกเลิก'), h('button.btn.pri', { type: 'button', onclick: () => { S.positions = Array.from(new Set(ta.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean))); Store.touch(); s.close(); draw(); } }, 'บันทึก')))));
+    const names = Array.from(new Set((S.positions || []).concat(S.staff.map(p => (p.position || '').trim()).filter(Boolean))));
+    const list = names.map(x => ({ old: x, v: x })), rows = h('div.poslist');
+    const usedBy = v => S.staff.filter(p => (p.position || '').trim() === v).length;
+    const drawRows = (focusLast) => {
+      rows.replaceChildren(...list.map((it, i) => { const n = it.old ? usedBy(it.old) : 0; return h('div.posrow',
+        h('input', { type: 'text', value: it.v, placeholder: 'ชื่อตำแหน่ง เช่น ครูชำนาญการพิเศษ', 'aria-label': 'ชื่อตำแหน่ง', oninput: e => { it.v = e.target.value; } }),
+        n ? h('span.chip', { title: 'จำนวนบุคลากรที่ใช้ตำแหน่งนี้ — ถ้าแก้ชื่อ จะเปลี่ยนให้ทุกคนที่ใช้' }, `ใช้ ${n} คน`) : null,
+        h('button.xbtn', { type: 'button', 'aria-label': 'ลบตำแหน่ง', title: n ? 'ลบออกจากรายการ (คนที่ใช้ตำแหน่งนี้ยังคงตำแหน่งเดิมไว้)' : 'ลบ', onclick: () => { list.splice(i, 1); drawRows(); } }, ic('trash'))); }));
+      if (focusLast) { const ins = rows.querySelectorAll('input'); if (ins.length) { ins[ins.length - 1].focus(); ins[ins.length - 1].scrollIntoView({ block: 'center' }); } }
+    };
+    drawRows();
+    const save = () => {
+      let renamed = 0;
+      list.forEach(it => { const v = it.v.trim(); if (it.old && v && v !== it.old) S.staff.forEach(p => { if ((p.position || '').trim() === it.old) { p.position = v; renamed++; } }); });
+      S.positions = Array.from(new Set(list.map(it => it.v.trim()).filter(Boolean)));
+      sv(); s.close(); draw(); if (renamed) toast(`เปลี่ยนตำแหน่งให้บุคลากร ${renamed} คน`, 'ok');
+    };
+    const s = openSheet('จัดการรายการตำแหน่ง', h('div',
+      h('div.help.sm.mute', { style: { marginBottom: '8px' } }, 'รายการนี้เป็นตัวเลือกในช่อง "ตำแหน่ง" — เพิ่มได้เอง แก้ชื่อได้ (ระบบเปลี่ยนให้ทุกคนที่ใช้ตำแหน่งนั้น) และพิมพ์ตำแหน่งนอกรายการในช่องของแต่ละคนได้เสมอ ระบบจะจำไว้ให้อัตโนมัติ'),
+      rows,
+      h('div.row.sb', { style: { marginTop: '12px' } },
+        h('div.row', h('button.btn.sm', { type: 'button', onclick: () => { list.push({ old: '', v: '' }); drawRows(true); } }, ic('plus'), 'เพิ่มตำแหน่ง'),
+          h('button.btn.sm.ghost', { type: 'button', onclick: () => { DEFAULT_POSITIONS.forEach(x => { if (!list.some(it => it.v.trim() === x)) list.push({ old: '', v: x }); }); drawRows(); } }, 'เติมรายการมาตรฐาน')),
+        h('div.row', h('button.btn', { type: 'button', onclick: () => s.close() }, 'ยกเลิก'), h('button.btn.pri', { type: 'button', onclick: save }, 'บันทึก')))), { wide: true });
+  };
+  /* จัดการหน้าที่ในเอกสาร: เพิ่มหน้าที่ใหม่ / แก้ชื่อ-ชื่อย่อ / ลบ */
+  const rolesSheet = () => {
+    S.customRoles = S.customRoles || []; S.roleEdits = S.roleEdits || {};
+    const holder = h('div.rolelist');
+    const setEdit = (id, k, v) => { const base = STAFF_ROLES.find(x => x.id === id)[k]; const e = S.roleEdits[id] = S.roleEdits[id] || {}; v = String(v || '').trim(); if (!v || v === base) delete e[k]; else e[k] = v; if (!Object.keys(e).length) delete S.roleEdits[id]; };
+    const hint = (r) => { const n = S.staff.filter(p => p.roles.includes(r.id)).length; if (!r.custom) return `${n} คนมีหน้าที่นี้`; const vn = Staff.varName(r.label); return `${n} คนมีหน้าที่นี้` + (vn ? (RESERVED_VARS.has(vn) ? ' • ⚠ ชื่อซ้ำกับตัวแปรที่ระบบมีอยู่ — เปลี่ยนชื่อเพื่อให้ใช้ในเอกสารได้' : ` • ใช้ในเอกสาร: {{${vn}}} (ชื่อ)  {{ตำแหน่ง${vn}}} (ตำแหน่ง)`) : ' • ตั้งชื่อก่อน'); };
+    const drawR = (focusLast) => {
+      holder.replaceChildren(...Staff.roles(S).map(r => {
+        const cr = r.custom ? S.customRoles.find(x => x.id === r.id) : null, hintEl = h('div.hint', hint(r)), edited = !r.custom && S.roleEdits[r.id];
+        return h('div.rolerow',
+          h('div.line',
+            h('input', { type: 'text', class: 'rname', value: r.custom ? cr.label : r.label, placeholder: 'ชื่อตำแหน่ง/หน้าที่ เช่น หัวหน้างานวัดผล', 'aria-label': 'ชื่อหน้าที่', oninput: e => { if (cr) cr.label = e.target.value; else setEdit(r.id, 'label', e.target.value); Store.touch(); hintEl.textContent = hint(Object.assign({}, r, { label: e.target.value })); } }),
+            h('input', { type: 'text', class: 'rshort', value: cr ? (cr.short || '') : r.short, maxlength: 16, placeholder: 'ชื่อย่อบนปุ่ม (เว้นว่าง = ใช้ชื่อเต็ม)', 'aria-label': 'ชื่อย่อบนปุ่ม', oninput: e => { if (cr) cr.short = e.target.value; else setEdit(r.id, 'short', e.target.value); Store.touch(); } }),
+            r.custom ? h('label.chk', h('input', { type: 'checkbox', checked: !!cr.single, onchange: e => { cr.single = e.target.checked; Store.touch(); } }), 'มีได้คนเดียว') : (r.single ? h('span.chip', 'มีได้คนเดียว') : null),
+            r.custom ? h('button.xbtn', { type: 'button', 'aria-label': 'ลบหน้าที่', title: 'ลบหน้าที่นี้', onclick: async () => { const n = S.staff.filter(p => p.roles.includes(r.id)).length; if ((n || (cr.label || '').trim()) && !(await confirmDlg(`ลบหน้าที่ "${cr.label || 'ใหม่'}"?${n ? `\nบุคลากร ${n} คนจะถูกถอดหน้าที่นี้` : ''}`, 'ลบ', true))) return; S.customRoles = S.customRoles.filter(x => x !== cr); S.staff.forEach(p => { p.roles = p.roles.filter(x => x !== r.id); }); sv(); drawR(); } }, ic('trash'))
+              : (edited ? h('button.btn.sm.ghost', { type: 'button', title: 'คืนชื่อเดิม', onclick: () => { delete S.roleEdits[r.id]; Store.touch(); drawR(); } }, '↺ ชื่อเดิม') : null)),
+          hintEl); }));
+      if (focusLast) { const ins = holder.querySelectorAll('input.rname'); const el = ins[ins.length - 1]; if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); } }
+    };
+    drawR();
+    const s = openSheet('จัดการหน้าที่ในเอกสาร', h('div',
+      h('div.help.sm.mute', { style: { marginBottom: '8px' } }, 'หน้าที่ = บทบาทของบุคลากรในเอกสาร (เช่น ผู้อำนวยการ หัวหน้ากลุ่มสาระ) เพิ่มหน้าที่ของโรงเรียนเองได้ เช่น หัวหน้างานวัดผล ประธานกรรมการ — กำหนดให้บุคลากรได้ที่ปุ่มในแถวของแต่ละคน และเรียกชื่อในข้อความเอกสารด้วยตัวแปรที่แสดงใต้ชื่อ (ใช้ได้ในแม่แบบ "บันทึกข้อความทั่วไป" และทุกช่องข้อความ) หน้าที่มาตรฐานแก้ชื่อได้แต่ลบไม่ได้'),
+      holder,
+      h('div.row.sb', { style: { marginTop: '12px' } }, h('button.btn.sm', { type: 'button', onclick: () => { S.customRoles.push({ id: 'r_' + uid(), label: '', short: '', single: false }); Store.touch(); drawR(true); } }, ic('plus'), 'เพิ่มหน้าที่ใหม่'), h('button.btn.pri', { type: 'button', onclick: () => s.close() }, 'เสร็จสิ้น'))),
+      { wide: true, onClose: () => { const empty = S.customRoles.filter(x => !(x.label || '').trim()).map(x => x.id); if (empty.length) { S.customRoles = S.customRoles.filter(x => !empty.includes(x.id)); S.staff.forEach(p => { p.roles = p.roles.filter(x => !empty.includes(x)); }); } sv(); draw(); } });
   };
   const draw = () => {
     box.innerHTML = ''; drawLists();
-    const sing = STAFF_ROLES.filter(r => r.single);
+    const sing = Staff.roles(S).filter(r => r.single);
     box.append(h('div.lbl', 'ผู้ลงนามประจำ (เลือกจากทะเบียนด้านล่าง)'),
       h('div.grid.g2', { style: { marginTop: '6px' } }, sing.map(r => {
         const cur = S.staff.find(p => p.roles.includes(r.id));
@@ -4124,8 +4212,9 @@ AIUI.staffPanel = function () {
         h('button.btn.sm.pri', { type: 'button', onclick: () => { const p = { id: uid(), name: '', position: 'ครู', dept: '', phone: '', roles: ['teacher'] }; S.staff.push(p); sv(); q = ''; rf = ''; focusId = p.id; draw(); } }, ic('plus'), 'เพิ่มบุคลากร'),
         h('button.btn.sm', { type: 'button', onclick: () => AIUI.extractDlg('staff', { onDone: draw }) }, ic('sparkle'), 'นำเข้าหลายคน (วาง/ไฟล์/รูป)'),
         h('button.btn.sm', { type: 'button', onclick: () => saveFile(new Blob([Staff.csv(S)], { type: 'text/csv;charset=utf-8' }), `บุคลากร_${isoToday()}.csv`) }, ic('download'), 'ส่งออก CSV'),
-        h('button.btn.sm', { type: 'button', onclick: posSheet }, ic('tag'), 'จัดการตำแหน่ง')));
-    const pills = h('div.pillbar', { style: { marginBottom: '10px' } }, [['', 'ทั้งหมด']].concat(STAFF_ROLES.map(r => [r.id, r.short])).map(([k, l]) => h('button.pill' + (rf === k ? '.on' : ''), { type: 'button', onclick: () => { rf = k; draw(); } }, l)));
+        h('button.btn.sm', { type: 'button', onclick: posSheet }, ic('tag'), 'จัดการตำแหน่ง'),
+        h('button.btn.sm', { type: 'button', onclick: () => rolesSheet() }, ic('tag'), 'จัดการหน้าที่')));
+    const pills = h('div.pillbar', { style: { marginBottom: '10px' } }, [['', 'ทั้งหมด']].concat(Staff.roles(S).map(r => [r.id, r.short])).map(([k, l]) => h('button.pill' + (rf === k ? '.on' : ''), { type: 'button', onclick: () => { rf = k; draw(); } }, l)));
     const cnt = h('div.help.sm.mute', { style: { marginBottom: '8px' } }), rows = h('div.stafflist');
     box.append(bar, pills, cnt, rows, dlPos, dlDept);
     function drawRows() {
@@ -4136,8 +4225,8 @@ AIUI.staffPanel = function () {
       list.forEach(p => {
         const inp = (key, ph, extra) => h('input', Object.assign({ type: 'text', value: p[key] || '', placeholder: ph, 'data-sid': p.id, oninput: e => { p[key] = e.target.value; sv(); } }, extra || {}));
         rows.append(h('div.staffrow',
-          h('div.sg', inp('name', 'คำนำหน้า + ชื่อ นามสกุล', { class: 'sn' }), inp('position', 'ตำแหน่ง', { list: 'dl-pos' }), inp('dept', 'กลุ่มสาระ/ฝ่าย', { list: 'dl-dept' }), inp('phone', 'โทรศัพท์', { type: 'tel' })),
-          h('div.sroles', p.roles.includes('teacher') ? h('button.rolechip.tt' + (TT.get(p).length ? '.on' : ''), { type: 'button', title: 'ตารางสอน (ใช้จัดสอนแทน)', onclick: () => AIUI.timetableSheet(p, draw) }, 'ตารางสอน' + (TT.get(p).length ? ` ${TT.get(p).length}` : '')) : null, STAFF_ROLES.map(r => h('button.rolechip' + (p.roles.includes(r.id) ? '.on' : ''), { type: 'button', title: r.label, 'aria-pressed': p.roles.includes(r.id), onclick: () => { if (p.roles.includes(r.id)) p.roles = p.roles.filter(x => x !== r.id); else Staff.giveRole(S, p, r.id); sv(); draw(); } }, r.short))),
+          h('div.sg', inp('name', 'คำนำหน้า + ชื่อ นามสกุล', { class: 'sn' }), inp('position', 'ตำแหน่ง', { list: 'dl-pos', onchange: e => { const v = e.target.value.trim(); if (v && !(S.positions || []).includes(v)) { S.positions = (S.positions || []).concat(v); Store.touch(); drawLists(); } } }), inp('dept', 'กลุ่มสาระ/ฝ่าย', { list: 'dl-dept' }), inp('phone', 'โทรศัพท์', { type: 'tel' })),
+          h('div.sroles', p.roles.includes('teacher') ? h('button.rolechip.tt' + (TT.get(p).length ? '.on' : ''), { type: 'button', title: 'ตารางสอน (ใช้จัดสอนแทน)', onclick: () => AIUI.timetableSheet(p, draw) }, 'ตารางสอน' + (TT.get(p).length ? ` ${TT.get(p).length}` : '')) : null, Staff.roles(S).map(r => h('button.rolechip' + (p.roles.includes(r.id) ? '.on' : ''), { type: 'button', title: r.label, 'aria-pressed': p.roles.includes(r.id), onclick: () => { if (p.roles.includes(r.id)) p.roles = p.roles.filter(x => x !== r.id); else Staff.giveRole(S, p, r.id); sv(); draw(); } }, r.short)), h('button.rolechip.add', { type: 'button', title: 'เพิ่ม/แก้ไขหน้าที่', 'aria-label': 'เพิ่มหรือแก้ไขหน้าที่', onclick: () => rolesSheet() }, '＋ หน้าที่')),
           h('button.xbtn', { type: 'button', title: 'ลบบุคลากร', 'aria-label': 'ลบ', onclick: async () => { if (p.roles.length && !(await confirmDlg(`ลบ "${p.name || 'รายการนี้'}" ออกจากทะเบียน?\nหน้าที่ที่กำหนดไว้จะว่างลง`, 'ลบ', true))) return; S.staff.splice(S.staff.indexOf(p), 1); sv(); draw(); } }, ic('trash'))));
       });
     }
